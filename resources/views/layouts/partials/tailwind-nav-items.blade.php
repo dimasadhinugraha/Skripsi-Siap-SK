@@ -1,5 +1,5 @@
 @php
-    $currentRoute = request()->route()->getName();
+    $currentRoute = request()->route() ? request()->route()->getName() : null;
     $user = Auth::user();
 
     // Counts Logic
@@ -139,7 +139,7 @@
     @foreach($navItems as $item)
         @if(isset($item['type']) && $item['type'] === 'divider')
             <div class="px-4 pt-8 pb-2">
-                <span class="text-[9px] font-black text-slate-500 uppercase tracking-[0.4em]">{{ $item['name'] }}</span>
+                <span class="text-[11px] font-black text-slate-500 uppercase tracking-[0.4em]">{{ $item['name'] }}</span>
             </div>
             @continue
         @endif
@@ -151,7 +151,7 @@
 
         @if($hasRole)
             <a href="{{ route($item['route']) }}"
-                class="group flex items-center px-4 py-3.5 text-[10px] font-black uppercase tracking-[0.2em] transition-all duration-300 border-l-4 {{ $isActive ? 'bg-indigo-600 text-white border-white shadow-lg' : 'text-slate-500 hover:bg-slate-800 hover:text-white border-transparent' }}">
+                class="group flex items-center px-4 py-3.5 text-[11px] font-black uppercase tracking-[0.2em] transition-all duration-300 border-l-4 {{ $isActive ? 'bg-indigo-600 text-white border-white shadow-lg' : 'text-slate-500 hover:bg-slate-800 hover:text-white border-transparent' }}">
                 <div class="flex items-center justify-center w-8 mr-4">
                     <i
                         class="fa-solid {{ $item['icon'] }} {{ $isActive ? 'text-white' : 'text-slate-600 group-hover:text-indigo-400' }} text-base transition-colors duration-300"></i>
@@ -159,8 +159,7 @@
                 <span class="flex-1">{{ $item['name'] }}</span>
 
                 @if(isset($item['count']) && $item['count'] > 0)
-                    <div
-                        class="flex items-center justify-center min-w-[1.25rem] h-5 px-1 bg-rose-600 text-white text-[9px] font-black shadow-[2px_2px_0px_0px_rgba(0,0,0,0.2)] mr-2">
+                    <div class="flex items-center justify-center min-w-[20px] h-5 px-1.5 bg-rose-500 text-white text-[10px] font-black rounded-full shadow-lg shadow-rose-500/20 mr-2 ring-2 {{ $isActive ? 'ring-indigo-600' : 'ring-slate-900' }}">
                         {{ $item['count'] }}
                     </div>
                 @endif

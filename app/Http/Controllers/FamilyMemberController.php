@@ -150,6 +150,7 @@ class FamilyMemberController extends Controller
                 'approved_at' => null,
                 'rejection_reason' => null,
             ]));
+            $familyMember = $existing;
             \Log::info('Existing FamilyMember updated', ['nik' => $existing->nik]);
         } else {
             $validated['is_active'] = true;
@@ -159,8 +160,19 @@ class FamilyMemberController extends Controller
             $validated['rejection_reason'] = null;
 
             \Log::info('Creating new FamilyMember', ['data' => array_keys($validated)]);
-            $created = FamilyMember::create($validated);
-            \Log::info('FamilyMember created', ['id' => $created->id]);
+            $familyMember = FamilyMember::create($validated);
+            \Log::info('FamilyMember created', ['id' => $familyMember->id]);
+        }
+
+        // Notify Admins
+        try {
+            $admins = \App\Models\User::where('role', 'admin')->get();
+            foreach ($admins as $admin) {
+                $admin->notify(new \App\Notifications\NewFamilyMemberNotification($familyMember));
+            }
+            \Log::info('Admins notified about family member request');
+        } catch (\Exception $e) {
+            \Log::error('Failed to notify admins: ' . $e->getMessage());
         }
 
         // If the form requested to add another, redirect back to create form

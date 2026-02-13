@@ -1,186 +1,80 @@
 @extends('layouts.public-tailwind')
 
-@section('title', 'Menunggu Verifikasi')
+@section('title', 'Verifikasi Akun')
 
 @section('content')
-    <div class="min-h-screen pt-24 pb-20 px-4 bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
-        <div class="max-w-3xl mx-auto">
-            <!-- Alert Status -->
-            <div class="mb-8 bg-amber-50 border-l-4 border-amber-400 rounded-lg p-6 shadow-sm">
-                <div class="flex items-start">
-                    <div class="flex-shrink-0">
-                        <i class="fas fa-clock text-3xl text-amber-500"></i>
-                    </div>
-                    <div class="ml-4">
-                        <h3 class="text-lg font-bold text-amber-900 mb-2">Akun Menunggu Verifikasi</h3>
-                        <p class="text-sm text-amber-800 mb-2">
-                            Terima kasih telah mendaftar di Portal Desa Ciasmara. Akun Anda saat ini sedang menunggu verifikasi dari admin desa.
-                        </p>
-                        <p class="text-sm text-amber-800">
-                            Proses verifikasi biasanya memakan waktu 1-2 hari kerja. Anda akan menerima notifikasi melalui email setelah akun diverifikasi.
-                        </p>
-                    </div>
+<div class="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full space-y-8 bg-white p-8 rounded-xl shadow-lg border border-gray-100">
+        
+        <div class="text-center">
+            @if(Auth::user()->hasVerifiedEmail())
+                <!-- Case: Email Verified but Waiting Admin Approval -->
+                <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-blue-100 mb-6">
+                    <i class="fas fa-user-clock text-3xl text-blue-600"></i>
                 </div>
-            </div>
+                <h2 class="text-2xl font-bold text-gray-900">Menunggu Persetujuan</h2>
+                <div class="mt-4 text-gray-600 space-y-2">
+                    <p>Akun Anda sedang dalam proses peninjauan oleh admin desa.</p>
+                    <p class="text-sm">Kami akan memberitahu Anda melalui email setelah akun disetujui, biasanya dalam 1-2 hari kerja.</p>
+                </div>
+                
+                <div class="mt-8 border-t border-gray-100 pt-6">
+                     <p class="text-sm text-gray-500 mb-4">Terdaftar: <span class="font-medium text-gray-900">{{ Auth::user()->created_at->locale('id')->diffForHumans() }}</span></p>
+                </div>
 
-            @if (session('success'))
-                <div class="mb-8 bg-green-50 border-l-4 border-green-400 rounded-lg p-6 shadow-sm">
-                    <div class="flex items-center">
-                        <i class="fas fa-check-circle text-xl text-green-500 mr-3"></i>
-                        <p class="text-sm font-medium text-green-800">{{ session('success') }}</p>
+            @else
+                <!-- Case: Email Not Verified -->
+                <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-indigo-100 mb-6">
+                    <i class="fas fa-envelope-open-text text-3xl text-indigo-600"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900">Verifikasi Email Anda</h2>
+                <p class="mt-4 text-gray-600">
+                    Terima kasih telah mendaftar! Mohon verifikasi alamat email Anda dengan mengklik tautan yang telah kami kirimkan ke:
+                </p>
+                <p class="mt-2 font-medium text-gray-900 bg-gray-50 py-2 px-4 rounded-lg inline-block">
+                    {{ Auth::user()->email }}
+                </p>
+                
+                @if (session('status') == 'verification-link-sent')
+                    <div class="mt-6 bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg text-sm flex items-center">
+                        <i class="fas fa-check-circle mr-2"></i>
+                        Tautan verifikasi baru telah dikirim.
                     </div>
+                @endif
+
+                @if (session('success'))
+                    <div class="mt-6 bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg text-sm flex items-center">
+                        <i class="fas fa-check-circle mr-2"></i>
+                        {{ session('success') }}
+                    </div>
+                @endif
+
+                <div class="mt-8">
+                     <form method="POST" action="{{ route('verification.send') }}">
+                        @csrf
+                        <button type="submit" class="w-full flex justify-center py-2.5 px-4 border border-transparent rounded-lg shadow-sm text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-all duration-200">
+                            Kirim Ulang Email Verifikasi
+                        </button>
+                    </form>
+                    <p class="mt-3 text-xs text-gray-500">
+                        Tidak menerima email? Periksa folder spam/junk Anda.
+                    </p>
                 </div>
             @endif
+        </div>
 
-            <!-- Email Verification Notice -->
-            <div class="mb-8 bg-blue-50 border-l-4 border-blue-500 rounded-lg p-6 shadow-sm">
-                <div class="flex items-start">
-                    <div class="flex-shrink-0">
-                        <i class="fas fa-envelope-circle-check text-3xl text-blue-500"></i>
-                    </div>
-                    <div class="ml-4">
-                        <h3 class="text-lg font-bold text-blue-900 mb-3 flex items-center">
-                            <i class="fas fa-exclamation-circle mr-2"></i>
-                            Penting: Verifikasi Email Terlebih Dahulu
-                        </h3>
-                        <div class="space-y-2 text-sm text-blue-800">
-                            <p class="flex items-start">
-                                <i class="fas fa-check-circle text-blue-500 mr-2 mt-0.5"></i>
-                                <span><strong>Langkah 1:</strong> Cek inbox email Anda dan klik link verifikasi yang telah kami kirimkan</span>
-                            </p>
-                            <p class="flex items-start">
-                                <i class="fas fa-check-circle text-blue-500 mr-2 mt-0.5"></i>
-                                <span><strong>Langkah 2:</strong> Setelah email terverifikasi, admin akan meninjau akun Anda</span>
-                            </p>
-                            <p class="flex items-start">
-                                <i class="fas fa-check-circle text-blue-500 mr-2 mt-0.5"></i>
-                                <span><strong>Langkah 3:</strong> Admin akan menyetujui akun Anda dalam 1-2 hari kerja</span>
-                            </p>
-                        </div>
-                        <div class="mt-4 pt-4 border-t border-blue-200">
-                            <p class="text-sm text-blue-900 flex items-start">
-                                <i class="fas fa-lightbulb text-amber-500 mr-2 mt-0.5"></i>
-                                <span><strong>Tips:</strong> Jika tidak menemukan email, periksa folder spam/junk Anda</span>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Main Card -->
-            <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
-                <!-- Header -->
-                <div class="bg-gradient-to-r from-indigo-600 to-blue-600 px-8 py-12 text-center">
-                    <div class="inline-flex items-center justify-center w-20 h-20 bg-white rounded-full mb-4 shadow-xl">
-                        <i class="fas fa-user-clock text-4xl text-indigo-600"></i>
-                    </div>
-                    <h1 class="text-3xl font-bold text-slate-900 mb-2 drop-shadow-md">Menunggu Verifikasi</h1>
-                    <p class="text-slate-800 font-medium mb-4 drop-shadow-sm">Akun Anda sedang dalam proses verifikasi</p>
-                    
-                    <!-- User Info -->
-                    <div class="mt-6 pt-6 border-t border-white/40">
-                        <div class="inline-flex items-center justify-center bg-white rounded-full px-6 py-3 mb-3 shadow-lg">
-                            <i class="fas fa-user text-indigo-600 mr-2"></i>
-                            <span class="text-slate-800 font-bold">{{ Auth::user()->biodata->name ?? Auth::user()->username }}</span>
-                        </div>
-                        <div class="flex items-center justify-center gap-4 text-sm">
-                            <div class="flex items-center bg-white/90 backdrop-blur-sm rounded-full px-4 py-2 shadow">
-                                <i class="fas fa-envelope text-indigo-600 mr-2"></i>
-                                <span class="text-slate-700 font-medium">{{ Auth::user()->email }}</span>
-                            </div>
-                            <div class="flex items-center bg-white/90 backdrop-blur-sm rounded-full px-4 py-2 shadow">
-                                <i class="fas fa-calendar text-indigo-600 mr-2"></i>
-                                <span class="text-slate-700 font-medium">Terdaftar {{ Auth::user()->created_at->locale('id')->diffForHumans() }}</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Content -->
-                <div class="px-8 py-10">
-                    <h2 class="text-xl font-bold text-slate-900 mb-6 flex items-center">
-                        <span class="w-1 h-6 bg-indigo-600 rounded-full mr-3"></span>
-                        Langkah Selanjutnya
-                    </h2>
-                    
-                    <!-- Steps -->
-                    <div class="space-y-6 mb-8">
-                        <!-- Step 1 -->
-                        <div class="flex items-start group">
-                            <div class="flex-shrink-0">
-                                <div class="flex items-center justify-center w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl font-bold text-lg group-hover:bg-indigo-600 group-hover:text-white transition-all duration-300">
-                                    1
-                                </div>
-                            </div>
-                            <div class="ml-4 flex-1">
-                                <h3 class="text-lg font-semibold text-slate-900 mb-1">Verifikasi Data</h3>
-                                <p class="text-slate-600">Admin akan memverifikasi data dan dokumen yang Anda upload.</p>
-                            </div>
-                        </div>
-
-                        <!-- Step 2 -->
-                        <div class="flex items-start group">
-                            <div class="flex-shrink-0">
-                                <div class="flex items-center justify-center w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl font-bold text-lg group-hover:bg-indigo-600 group-hover:text-white transition-all duration-300">
-                                    2
-                                </div>
-                            </div>
-                            <div class="ml-4 flex-1">
-                                <h3 class="text-lg font-semibold text-slate-900 mb-1">Aktivasi Akun</h3>
-                                <p class="text-slate-600">Setelah diverifikasi, akun Anda akan diaktivasi dan dapat digunakan.</p>
-                            </div>
-                        </div>
-
-                        <!-- Step 3 -->
-                        <div class="flex items-start group">
-                            <div class="flex-shrink-0">
-                                <div class="flex items-center justify-center w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl font-bold text-lg group-hover:bg-indigo-600 group-hover:text-white transition-all duration-300">
-                                    3
-                                </div>
-                            </div>
-                            <div class="ml-4 flex-1">
-                                <h3 class="text-lg font-semibold text-slate-900 mb-1">Mulai Menggunakan</h3>
-                                <p class="text-slate-600">Anda dapat login dan mulai mengajukan surat administrasi.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Info Notice -->
-                    <div class="bg-blue-50 border border-blue-200 rounded-xl p-5 mb-8">
-                        <div class="flex items-start">
-                            <div class="flex-shrink-0">
-                                <i class="fas fa-info-circle text-xl text-blue-600"></i>
-                            </div>
-                            <div class="ml-3">
-                                <p class="text-sm text-blue-900">
-                                    <strong class="font-semibold">Catatan:</strong> Jika akun Anda belum diverifikasi setelah 2 hari kerja, silakan hubungi admin desa.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Logout Button -->
-                    <div class="text-center">
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button type="submit" class="inline-flex items-center px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-lg transition-all duration-300 group">
-                                <i class="fas fa-sign-out-alt mr-2 group-hover:-translate-x-1 transition-transform"></i>
-                                Logout & Kembali ke Halaman Login
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Additional Help -->
-            <div class="mt-8 text-center">
-                <p class="text-sm text-slate-600">
-                    Butuh bantuan? 
-                    <a href="mailto:admin@ciasmara.desa.id" class="text-indigo-600 hover:text-indigo-700 font-semibold hover:underline">
-                        Hubungi Admin
-                    </a>
-                </p>
-            </div>
+        <div class="mt-6 pt-6 border-t border-gray-100 flex flex-col items-center space-y-4">
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit" class="text-sm font-medium text-gray-500 hover:text-gray-800 transition-colors flex items-center">
+                    <i class="fas fa-sign-out-alt mr-2"></i> Logout
+                </button>
+            </form>
+            
+            <p class="text-xs text-gray-400">
+                Portal Desa Ciasmara &copy; {{ date('Y') }}
+            </p>
         </div>
     </div>
+</div>
 @endsection

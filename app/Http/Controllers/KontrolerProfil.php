@@ -76,7 +76,7 @@ class KontrolerProfil extends Controller
     public function uploadPhoto(Request $request): RedirectResponse
     {
         $request->validate([
-            'profile_photo' => ['required', 'image', 'mimes:jpeg,png,jpg', 'max:2048'],
+            'profile_photo' => ['required', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
         ]);
 
         $user = $request->user();
@@ -86,8 +86,15 @@ class KontrolerProfil extends Controller
             \Storage::disk('public')->delete($user->profile_photo);
         }
 
-        // Upload new photo
-        $path = $request->file('profile_photo')->store('profile-photos', 'public');
+        // Convert to WebP and store
+        $path = convert_to_webp_with_resize(
+            $request->file('profile_photo'),
+            'profile-photos',
+            'public',
+            85,
+            800,
+            800
+        );
         
         // Update user
         $user->update(['profile_photo' => $path]);

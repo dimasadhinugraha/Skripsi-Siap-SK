@@ -1,0 +1,12 @@
+{
+  "appId": "com.skripsisiap.app",
+  "appName": "Siap SK Mobile",
+  "webDir": "public",
+  "server": {
+    "url": "https://siapsk-ciasmara.com/",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}

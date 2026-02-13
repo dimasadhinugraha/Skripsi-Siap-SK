@@ -84,20 +84,30 @@ class KontrolerPenggunaTerdaftar extends Controller
             'kk_number' => ['required', 'string', 'size:16'],
             'rt' => ['required', 'integer', 'min:1'],
             'rw' => ['required', 'integer', 'min:1'],
-            'ktp_photo' => ['required', 'image', 'mimes:jpeg,png,jpg'],
-            'kk_photo' => ['required', 'image', 'mimes:jpeg,png,jpg'],
+            'ktp_photo' => ['required', 'image', 'mimes:jpeg,png,jpg,webp'],
+            'kk_photo' => ['required', 'image', 'mimes:jpeg,png,jpg,webp'],
         ]);
 
-        // Handle file uploads - store in private storage for security
+        // Handle file uploads - convert to WebP and store in private storage for security
         $ktpPath = null;
         $kkPath = null;
 
         if ($request->hasFile('ktp_photo')) {
-            $ktpPath = $request->file('ktp_photo')->store('documents/ktp', 'local');
+            $ktpPath = convert_to_webp(
+                $request->file('ktp_photo'),
+                'documents/ktp',
+                'local',
+                90
+            );
         }
 
         if ($request->hasFile('kk_photo')) {
-            $kkPath = $request->file('kk_photo')->store('documents/kk', 'local');
+            $kkPath = convert_to_webp(
+                $request->file('kk_photo'),
+                'documents/kk',
+                'local',
+                90
+            );
         }
 
         // Optional: Check if NIK exists in family members (commented out to allow direct registration)

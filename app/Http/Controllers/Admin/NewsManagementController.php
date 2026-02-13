@@ -46,13 +46,20 @@ class NewsManagementController extends Controller
             'content' => 'required|string',
             'category' => 'required|in:news,announcement,event',
             'status' => 'required|in:draft,published',
-            'featured_image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
+            'featured_image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
             'published_at' => 'nullable|date',
         ]);
 
         $featuredImagePath = null;
         if ($request->hasFile('featured_image')) {
-            $featuredImagePath = $request->file('featured_image')->store('news', 'public');
+            $featuredImagePath = convert_to_webp_with_resize(
+                $request->file('featured_image'),
+                'news',
+                'public',
+                85,
+                1200,
+                800
+            );
         }
 
         $news = News::create([
@@ -91,7 +98,7 @@ class NewsManagementController extends Controller
             'content' => 'required|string',
             'category' => 'required|in:news,announcement,event',
             'status' => 'required|in:draft,published',
-            'featured_image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
+            'featured_image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
             'published_at' => 'nullable|date',
         ]);
 
@@ -101,7 +108,14 @@ class NewsManagementController extends Controller
             if ($news->featured_image) {
                 Storage::disk('public')->delete($news->featured_image);
             }
-            $featuredImagePath = $request->file('featured_image')->store('news', 'public');
+            $featuredImagePath = convert_to_webp_with_resize(
+                $request->file('featured_image'),
+                'news',
+                'public',
+                85,
+                1200,
+                800
+            );
         }
 
         $news->update([

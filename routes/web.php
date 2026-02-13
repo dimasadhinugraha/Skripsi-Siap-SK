@@ -67,6 +67,11 @@ Route::get('/verification-notice', [VerificationController::class, 'notice'])->n
 |--------------------------------------------------------------------------
 */
 
+// Signed Routes for Mobile App Downloads (Bypass Authentication with Signature)
+Route::get('/public-download/letters/{letterRequest}', [LetterRequestController::class, 'downloadSigned'])
+    ->name('letter-requests.download-signed')
+    ->middleware('signed');
+
 Route::middleware('auth')->group(function () {
 
     // Profile Management

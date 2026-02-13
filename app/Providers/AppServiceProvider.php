@@ -21,8 +21,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // Use Industrial pagination
-        \Illuminate\Pagination\Paginator::defaultView('vendor.pagination.industrial');
+        // Use Tailwind pagination
+        \Illuminate\Pagination\Paginator::defaultView('vendor.pagination.tailwind');
         \Illuminate\Pagination\Paginator::defaultSimpleView('vendor.pagination.simple-tailwind');
 
         // Register layout aliases

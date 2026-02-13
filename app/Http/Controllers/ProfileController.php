@@ -38,13 +38,10 @@ class ProfileController extends Controller
         }
 
         $user->save();
+        
+        // Removed biodata update logic as per requirement: Biodata is read-only.
 
-        // Update name in biodata if provided
-        if ($request->has('name') && $user->biodata) {
-            $user->biodata->update(['name' => $request->name]);
-        }
-
-        return Redirect::route('profile.edit')->with('status', 'profile-updated');
+        return Redirect::route('profile.edit')->with('status', 'Profil berhasil diperbarui!');
     }
 
     /**
@@ -76,7 +73,7 @@ class ProfileController extends Controller
     public function uploadPhoto(Request $request): RedirectResponse
     {
         $request->validate([
-            'profile_photo' => ['required', 'image', 'mimes:jpeg,png,jpg', 'max:2048'],
+            'profile_photo' => ['required', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
         ]);
 
         $user = $request->user();
@@ -86,8 +83,15 @@ class ProfileController extends Controller
             \Storage::disk('local')->delete($user->profile_photo);
         }
 
-        // Upload new photo - store in private storage for security
-        $path = $request->file('profile_photo')->store('profile-photos', 'local');
+        // Convert to WebP and store in private storage for security
+        $path = convert_to_webp_with_resize(
+            $request->file('profile_photo'),
+            'profile-photos',
+            'local',
+            85,
+            800,
+            800
+        );
         
         // Update user
         $user->update(['profile_photo' => $path]);

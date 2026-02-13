@@ -3,14 +3,20 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="description"
-        content="Sistem Informasi Administrasi Pemberdayaan Surat Keterangan Desa Ciasmara. Membawa layanan publik menuju era digital yang transparan dan efisien.">
+        content="Sistem Informasi Administrasi Pengajuan Surat Keterangan Desa Ciasmara. Membawa layanan publik menuju era digital yang transparan dan efisien.">
     <meta name="keywords"
         content="Desa Ciasmara, Pamijahan, Bogor, SIAP SK, Administrasi Desa, Surat Keterangan Online">
 
     <title>@yield('title', config('app.name', 'SIAP SK'))</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/ciasmara.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('images/ciasmara.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/ciasmara.png') }}">
+    <link rel="shortcut icon" href="{{ asset('images/ciasmara.png') }}">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,6 +40,14 @@
             --text-main: #1e293b;
             --text-muted: #64748b;
         }
+
+        body {
+            /* Safe Area for Mobile Notch */
+            padding-top: env(safe-area-inset-top);
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
+            padding-bottom: env(safe-area-inset-bottom);
+        }
     </style>
 
     <!-- Performance & SPA-like Feel -->
@@ -54,6 +68,13 @@
     </style>
 
     <script>
+        // Configure NProgress
+        NProgress.configure({ 
+            showSpinner: false,
+            trickleSpeed: 200,
+            minimum: 0.1
+        });
+
         // Initialize NProgress with Turbo
         document.addEventListener("turbo:click", function () {
             NProgress.start();
@@ -61,7 +82,7 @@
         document.addEventListener("turbo:request-start", function () {
             NProgress.start();
         });
-        document.addEventListener("turbo:frame-render", function () {
+        document.addEventListener("turbo:before-render", function () {
             NProgress.done();
         });
         document.addEventListener("turbo:render", function () {
@@ -70,13 +91,18 @@
         document.addEventListener("turbo:load", function () {
             NProgress.done();
         });
+
+        // Global safeguard for history back/forward
+        window.addEventListener('popstate', function() {
+            NProgress.done();
+        });
     </script>
 
 
     @stack('styles')
 </head>
 
-<body class="h-full font-sans antialiased text-slate-900 overflow-x-hidden">
+<body class="h-full font-sans antialiased text-slate-900 overflow-x-hidden text-sm md:text-base">
 
     <!-- Premium Public Navbar -->
     <nav class="fixed top-0 left-0 right-0 z-50 bg-white/70 backdrop-blur-xl border-b border-white/20 shadow-sm"
@@ -101,8 +127,6 @@
                         class="text-xs font-black uppercase tracking-widest text-slate-500 hover:text-indigo-600 transition-colors">Beranda</a>
                     <a href="{{ route('news.index') }}"
                         class="text-xs font-black uppercase tracking-widest text-indigo-600">Berita & Info</a>
-                    <a href="#"
-                        class="text-xs font-black uppercase tracking-widest text-slate-500 hover:text-indigo-600 transition-colors">Layanan</a>
                     <a href="/login"
                         class="px-6 py-3 rounded-xl bg-slate-900 text-white text-xs font-black uppercase tracking-widest hover:bg-indigo-600 shadow-xl shadow-slate-200 transition-all">Masuk
                         Sistem</a>
@@ -149,7 +173,7 @@
                                 class="text-indigo-600">SK</span></span>
                     </div>
                     <p class="text-slate-500 font-medium leading-relaxed max-w-sm mb-10">
-                        Sistem Informasi Administrasi Pemberdayaan Surat Keterangan Desa Ciasmara. Membawa layanan
+                        Sistem Informasi Administrasi Pengajuan Surat Keterangan Desa Ciasmara. Membawa layanan
                         publik menuju era digital yang transparan dan efisien.
                     </p>
                     <div class="flex gap-4">
@@ -196,7 +220,7 @@
 
             <div class="mt-20 pt-10 border-t border-slate-50 text-center">
                 <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">&copy; {{ date('Y') }} SIAP
-                    SK Ciasmara. Dikembangkan oleh Tim Pengembang Desa.</p>
+                    SK Ciasmara. Dikembangkan oleh Mahasiswa Telkom University Jakarta.</p>
             </div>
         </div>
     </footer>

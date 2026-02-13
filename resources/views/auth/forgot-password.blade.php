@@ -4,135 +4,139 @@
 
 @push('styles')
     <style>
-        .auth-page {
-            padding: 5rem 0;
-            background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.03), transparent),
-                radial-gradient(circle at bottom left, rgba(15, 23, 42, 0.03), transparent);
-            min-height: calc(100vh - 80px);
+        .forgot-container {
+            min-height: 100vh;
             display: flex;
             align-items: center;
+            justify-content: center;
+            background-color: #f5f5f5;
         }
 
-        .auth-card {
-            border: none;
-            border-radius: 2rem;
+        .forgot-card {
             background: white;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.05);
-            overflow: hidden;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 100%;
         }
 
-        .auth-header {
-            padding: 3rem 2.5rem 1rem;
-            text-align: center;
-        }
-
-        .auth-body {
-            padding: 1rem 3rem 3rem;
-        }
-
-        .auth-title {
-            font-weight: 800;
-            color: var(--primary);
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
-            letter-spacing: -0.02em;
-        }
-
-        .form-floating>.form-control {
-            border-radius: 1rem;
-            border: 1px solid rgba(0, 0, 0, 0.08);
-            padding: 1rem 1.25rem;
-            height: calc(3.5rem + 2px);
-            font-weight: 500;
-        }
-
-        .form-floating>.form-control:focus {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
-        }
-
-        .form-floating>label {
-            padding-left: 1.25rem;
-            color: var(--text-muted);
-        }
-
-        .auth-btn {
-            padding: 1rem;
-            font-weight: 700;
-            border-radius: 1rem;
-            letter-spacing: 0.02em;
-            transition: all 0.3s ease;
-        }
-
-        .auth-links {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-
-        .auth-links a {
-            color: var(--accent);
+        .forgot-title {
+            font-size: 1.5rem;
             font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .forgot-subtitle {
+            font-size: 0.875rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.875rem;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background-color: #2563eb;
+        }
+
+        .submit-btn:disabled {
+            background-color: #93c5fd;
+            cursor: not-allowed;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.875rem;
+            color: #3b82f6;
             text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .alert {
+            padding: 0.75rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+        }
+
+        .alert-success {
+            background-color: #d1fae5;
+            color: #065f46;
         }
     </style>
 @endpush
 
 @section('content')
-    <section class="auth-page">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-lg-5 col-md-8">
-                    <div class="auth-card">
-                        <div class="auth-header">
-                            <div class="mb-4">
-                                <span
-                                    class="d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary rounded-circle"
-                                    style="width: 80px; height: 80px;">
-                                    <i class="fas fa-key fa-2x"></i>
-                                </span>
-                            </div>
-                            <h1 class="auth-title">Lupa Sandi?</h1>
-                            <p class="text-muted">Jangan khawatir, kami akan mengirimkan instruksi pemulihan ke email Anda.
-                            </p>
-                        </div>
+    <div class="forgot-container">
+        <div class="forgot-card">
+            <h1 class="forgot-title">Lupa Sandi</h1>
+            <p class="forgot-subtitle">Masukkan email Anda untuk menerima link pemulihan sandi.</p>
 
-                        <div class="auth-body">
-                            @if(session('status'))
-                                <div class="alert alert-success alert-dismissible fade show rounded-4 border-0 mb-4 bg-success bg-opacity-10 text-success small"
-                                    role="alert">
-                                    {{ session('status') }}
-                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                                </div>
-                            @endif
-
-                            <form action="{{ route('password.email') }}" method="POST" id="forgotForm">
-                                @csrf
-                                <input type="hidden" name="submission_token"
-                                    value="{{ session('forgot_password_submission_token') }}">
-
-                                <div class="form-floating mb-4">
-                                    <input type="email" name="email" class="form-control" id="email"
-                                        placeholder="nama@email.com" value="{{ old('email') }}" required
-                                        autocomplete="email" autofocus>
-                                    <label for="email">Alamat Email</label>
-                                </div>
-
-                                <button type="submit" id="submitBtn" class="btn btn-minimal-primary w-100 auth-btn mb-4">
-                                    <span id="btnText">Kirim Link Pemulihan</span>
-                                    <span id="btnSpinner" class="spinner-border spinner-border-sm ms-2 d-none"></span>
-                                </button>
-
-                                <div class="text-center auth-links">
-                                    <a href="{{ route('login') }}"><i class="fas fa-arrow-left me-2"></i>Kembali ke
-                                        Masuk</a>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
+            @if(session('status'))
+                <div class="alert alert-success">
+                    {{ session('status') }}
                 </div>
-            </div>
+            @endif
+
+            <form action="{{ route('password.email') }}" method="POST" id="forgotForm">
+                @csrf
+                <input type="hidden" name="submission_token" value="{{ session('forgot_password_submission_token') }}">
+
+                <div class="form-group">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" name="email" id="email" class="form-input" 
+                           placeholder="nama@email.com" value="{{ old('email') }}" required autocomplete="email" autofocus>
+                </div>
+
+                <button type="submit" id="submitBtn" class="submit-btn">
+                    <span id="btnText">Kirim Link Pemulihan</span>
+                </button>
+
+                <a href="{{ route('login') }}" class="back-link">← Kembali ke Masuk</a>
+            </form>
         </div>
-    </section>
+    </div>
 @endsection
 
 @push('scripts')
@@ -142,11 +146,8 @@
             forgotForm.addEventListener('submit', function () {
                 const btn = document.getElementById('submitBtn');
                 const text = document.getElementById('btnText');
-                const spinner = document.getElementById('btnSpinner');
-
                 btn.disabled = true;
                 text.textContent = 'Mengirim...';
-                spinner.classList.remove('d-none');
             });
         }
     </script>

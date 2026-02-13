@@ -5,20 +5,20 @@
 @section('content')
 <div class="max-w-7xl mx-auto pb-20 px-4 md:px-0">
     <!-- Minimalist Header -->
-    <div class="py-10 border-b border-slate-200 mb-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <div class="py-6 md:py-10 border-b border-slate-200 mb-6 md:mb-12 flex flex-col md:flex-row md:items-center justify-between gap-4 md:gap-6">
         <div>
-            <h1 class="text-3xl font-bold text-slate-900 tracking-tight">Manajemen Pengguna</h1>
-            <p class="text-slate-500 mt-1">Kelola data warga, perangkat desa, dan otoritas sistem dengan mudah.</p>
+            <h1 class="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">Manajemen Pengguna</h1>
+            <p class="text-xs md:text-base text-slate-500 mt-1">Kelola data warga, perangkat desa, dan otoritas sistem dengan mudah.</p>
         </div>
         <a href="{{ route('admin.users.create') }}" 
-           class="inline-flex items-center px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow-sm transition-colors text-sm">
+           class="inline-flex items-center px-4 py-2 md:px-6 md:py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow-sm transition-colors text-xs md:text-sm">
             <i class="fa-solid fa-user-plus mr-2"></i>
             Tambah Pengguna
         </a>
     </div>
 
     <!-- Stats Cards Grid -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6 mb-6 md:mb-12">
         @php
             $statsItems = [
                 ['val' => $statistics['total'], 'label' => 'Total Warga', 'icon' => 'fa-users', 'color' => 'blue'],
@@ -28,14 +28,14 @@
             ];
         @endphp
         @foreach($statsItems as $s)
-            <div class="bg-white p-6 border border-slate-200 rounded-xl shadow-sm">
-                <div class="flex items-center gap-4">
-                    <div class="h-10 w-10 flex items-center justify-center rounded-lg bg-{{ $s['color'] }}-50 text-{{ $s['color'] }}-600">
-                        <i class="fa-solid {{ $s['icon'] }}"></i>
+            <div class="bg-white p-4 md:p-6 border border-slate-200 rounded-xl shadow-sm">
+                <div class="flex items-center gap-3 md:gap-4">
+                    <div class="h-8 w-8 md:h-10 md:w-10 flex items-center justify-center rounded-lg bg-{{ $s['color'] }}-50 text-{{ $s['color'] }}-600">
+                        <i class="fa-solid {{ $s['icon'] }} text-xs md:text-base"></i>
                     </div>
                     <div>
-                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{{ $s['label'] }}</p>
-                        <p class="text-2xl font-bold text-slate-900 leading-none mt-1">{{ number_format($s['val']) }}</p>
+                        <p class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase tracking-widest truncate">{{ $s['label'] }}</p>
+                        <p class="text-lg md:text-2xl font-bold text-slate-900 leading-none mt-1">{{ number_format($s['val']) }}</p>
                     </div>
                 </div>
             </div>
@@ -43,30 +43,20 @@
     </div>
 
     <!-- Filter Section -->
-    <div class="bg-white border border-slate-200 rounded-xl shadow-sm p-6 mb-12">
-        <form method="GET" action="{{ route('admin.users.index') }}" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+    <div class="bg-white border border-slate-200 rounded-xl shadow-sm p-4 md:p-6 mb-6 md:mb-12">
+        <form method="GET" action="{{ route('admin.users.index') }}" class="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-6 items-end">
             <div class="lg:col-span-4 space-y-2">
-                <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider ml-1">Pencarian</label>
+                <label class="text-[10px] md:text-[11px] font-bold text-slate-500 uppercase tracking-wider ml-1">Pencarian</label>
                 <div class="relative">
                     <input type="text" name="search" value="{{ request('search') }}" placeholder="NIK, Nama, atau Email..." 
-                           class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none">
+                           class="w-full pl-10 pr-4 py-2 md:py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-xs md:text-sm focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none">
                     <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
                 </div>
             </div>
 
-            <div class="lg:col-span-3 space-y-2">
-                <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider ml-1">Peran / Role</label>
-                <select name="role" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none cursor-pointer">
-                    <option value="">Semua Role</option>
-                    @foreach(['admin' => 'Admin', 'rt' => 'RT', 'rw' => 'RW', 'user' => 'Warga', 'kades' => 'Kepala Desa'] as $val => $lbl)
-                        <option value="{{ $val }}" {{ request('role') == $val ? 'selected' : '' }}>{{ $lbl }}</option>
-                    @endforeach
-                </select>
-            </div>
-
-            <div class="lg:col-span-3 space-y-2">
-                <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider ml-1">Status Verifikasi</label>
-                <select name="status" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none cursor-pointer">
+            <div class="lg:col-span-4 space-y-2">
+                <label class="text-[10px] md:text-[11px] font-bold text-slate-500 uppercase tracking-wider ml-1">Status Verifikasi</label>
+                <select name="status" class="w-full px-4 py-2 md:py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-xs md:text-sm focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none cursor-pointer">
                     <option value="">Semua Status</option>
                     <option value="verified" {{ request('status') == 'verified' ? 'selected' : '' }}>Email Aktif</option>
                     <option value="not_verified" {{ request('status') == 'not_verified' ? 'selected' : '' }}>Menunggu Email</option>
@@ -89,37 +79,37 @@
     <!-- User Table Card -->
     <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
         <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
+            <table class="w-full text-left border-collapse whitespace-nowrap">
                 <thead>
                     <tr class="bg-slate-50 border-b border-slate-200">
-                        <th class="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-widest">Warga</th>
-                        <th class="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-widest">Peran</th>
-                        <th class="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-widest">Kontak & Alamat</th>
-                        <th class="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-widest">Verifikasi</th>
-                        <th class="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-widest text-center">Aksi</th>
+                        <th class="px-4 py-3 md:px-6 md:py-4 text-[10px] md:text-[11px] font-bold text-slate-500 uppercase tracking-widest">Warga</th>
+                        <th class="px-4 py-3 md:px-6 md:py-4 text-[10px] md:text-[11px] font-bold text-slate-500 uppercase tracking-widest">Peran</th>
+                        <th class="px-4 py-3 md:px-6 md:py-4 text-[10px] md:text-[11px] font-bold text-slate-500 uppercase tracking-widest">Kontak & Alamat</th>
+                        <th class="px-4 py-3 md:px-6 md:py-4 text-[10px] md:text-[11px] font-bold text-slate-500 uppercase tracking-widest">Verifikasi</th>
+                        <th class="px-4 py-3 md:px-6 md:py-4 text-[10px] md:text-[11px] font-bold text-slate-500 uppercase tracking-widest text-center">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                     @forelse($users as $user)
                         <tr class="hover:bg-slate-50/50 transition-colors">
-                            <td class="px-6 py-5">
-                                <div class="flex items-center gap-4">
-                                    <div class="h-10 w-10 rounded-full overflow-hidden shrink-0 border border-slate-200 bg-slate-50">
+                            <td class="px-4 py-3 md:px-6 md:py-5">
+                                <div class="flex items-center gap-2 md:gap-4">
+                                    <div class="h-8 w-8 md:h-10 md:w-10 rounded-full overflow-hidden shrink-0 border border-slate-200 bg-slate-50">
                                         @if($user->profile_photo)
                                             <img src="{{ secure_file_url($user->profile_photo, 'profile-photo') }}" alt="" class="h-full w-full object-cover">
                                         @else
-                                            <div class="h-full w-full flex items-center justify-center text-slate-400 font-bold bg-slate-100 uppercase">
+                                            <div class="h-full w-full flex items-center justify-center text-slate-400 font-bold bg-slate-100 uppercase text-xs md:text-sm">
                                                 {{ substr($user->name, 0, 1) }}
                                             </div>
                                         @endif
                                     </div>
-                                    <div class="truncate max-w-[200px]">
-                                        <h5 class="text-sm font-bold text-slate-900 truncate">{{ $user->name }}</h5>
-                                        <p class="text-[10px] font-mono text-slate-400 mt-0.5 tracking-tight">{{ $user->nik ?? 'NIK Belum Diisi' }}</p>
+                                    <div class="truncate max-w-[150px] md:max-w-[200px]">
+                                        <h5 class="text-xs md:text-sm font-bold text-slate-900 truncate">{{ $user->username }}</h5>
+                                        <p class="text-[9px] md:text-[10px] font-mono text-slate-400 mt-0.5 tracking-tight">{{ $user->nik ?? 'NIK Belum Diisi' }}</p>
                                     </div>
                                 </div>
                             </td>
-                            <td class="px-6 py-5">
+                            <td class="px-4 py-3 md:px-6 md:py-5">
                                 @php
                                     $roleBadge = [
                                         'admin' => 'bg-rose-50 text-rose-700 border-rose-100',
@@ -133,34 +123,34 @@
                                     {{ $user->role }}
                                 </span>
                             </td>
-                            <td class="px-6 py-5">
+                            <td class="px-4 py-3 md:px-6 md:py-5">
                                 <div class="space-y-1">
-                                    <div class="flex items-center text-xs text-slate-600">
+                                    <div class="flex items-center text-[10px] md:text-xs text-slate-600">
                                         <i class="fa-solid fa-envelope mr-2 text-slate-400 w-3"></i> {{ $user->email }}
                                     </div>
-                                    <div class="flex items-center text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                                    <div class="flex items-center text-[9px] md:text-[10px] font-bold text-slate-400 uppercase tracking-widest">
                                         <i class="fa-solid fa-map-marker-alt mr-2 text-slate-300 w-3"></i>
                                         RT {{ $user->rt ?? $user->biodata?->rt ?? '??' }} / RW {{ $user->rw ?? $user->biodata?->rw ?? '??' }}
                                     </div>
                                 </div>
                             </td>
-                            <td class="px-6 py-5">
-                                <div class="space-y-2">
+                            <td class="px-4 py-3 md:px-6 md:py-5">
+                                <div class="space-y-1.5 md:space-y-2">
                                     <div class="flex items-center gap-2">
                                         <div class="h-1.5 w-1.5 rounded-full {{ $user->hasVerifiedEmail() ? 'bg-emerald-500' : 'bg-slate-300' }}"></div>
-                                        <span class="text-[10px] font-bold uppercase tracking-wider {{ $user->hasVerifiedEmail() ? 'text-emerald-700' : 'text-slate-400' }}">
+                                        <span class="text-[9px] md:text-[10px] font-bold uppercase tracking-wider {{ $user->hasVerifiedEmail() ? 'text-emerald-700' : 'text-slate-400' }}">
                                             Email {{ $user->hasVerifiedEmail() ? 'Aktif' : 'Pending' }}
                                         </span>
                                     </div>
                                     <div class="flex items-center gap-2">
                                         <div class="h-1.5 w-1.5 rounded-full {{ $user->is_approved ? 'bg-emerald-500' : 'bg-amber-400' }}"></div>
-                                        <span class="text-[10px] font-bold uppercase tracking-wider {{ $user->is_approved ? 'text-emerald-700' : 'text-amber-600' }}">
+                                        <span class="text-[9px] md:text-[10px] font-bold uppercase tracking-wider {{ $user->is_approved ? 'text-emerald-700' : 'text-amber-600' }}">
                                             Sistem {{ $user->is_approved ? 'White-listed' : 'Dalam Review' }}
                                         </span>
                                     </div>
                                 </div>
                             </td>
-                            <td class="px-6 py-5">
+                            <td class="px-4 py-3 md:px-6 md:py-5">
                                 <div class="flex items-center justify-center gap-2">
                                     <a href="{{ route('admin.users.show', $user->username) }}" 
                                        class="p-2 bg-white border border-slate-200 rounded-lg text-slate-600 hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200 transition-all shadow-sm" title="Detail">

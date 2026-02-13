@@ -10,6 +10,10 @@ class FamilyMember extends Model
 {
     use HasFactory;
 
+    protected $primaryKey = 'nik';
+    public $incrementing = false;
+    protected $keyType = 'string';
+
     protected $fillable = [
         'user_email',
         'nik',
@@ -39,30 +43,6 @@ class FamilyMember extends Model
         'is_active' => 'boolean',
         'approved_at' => 'datetime'
     ];
-
-    /**
-     * Set NIK with encryption.
-     */
-    public function setNikAttribute($value)
-    {
-        $this->attributes['nik'] = $value ? encrypt($value) : null;
-    }
-
-    /**
-     * Get NIK with decryption.
-     */
-    public function getNikAttribute($value)
-    {
-        if (!$value)
-            return null;
-
-        try {
-            return decrypt($value);
-        } catch (\Exception $e) {
-            // If decryption fails, return original value (for backward compatibility)
-            return $value;
-        }
-    }
 
     // Relationships
     public function user()
@@ -251,16 +231,7 @@ class FamilyMember extends Model
     // Static methods
     public static function findByNik($nik)
     {
-        // Since NIK is encrypted, we need to fetch all and compare
-        $allMembers = self::all();
-        
-        foreach ($allMembers as $member) {
-            if ($member->nik === $nik) {
-                return $member;
-            }
-        }
-        
-        return null;
+        return self::where('nik', $nik)->first();
     }
     
     public static function getRelationshipOptions()

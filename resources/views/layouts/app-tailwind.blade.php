@@ -3,10 +3,16 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>@yield('title', config('app.name', 'SIAP SK'))</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/ciasmara.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('images/ciasmara.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/ciasmara.png') }}">
+    <link rel="shortcut icon" href="{{ asset('images/ciasmara.png') }}">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,6 +48,13 @@
     </style>
 
     <script>
+        // Configure NProgress
+        NProgress.configure({ 
+            showSpinner: false,
+            trickleSpeed: 200,
+            minimum: 0.1
+        });
+
         // Initialize NProgress with Turbo
         document.addEventListener("turbo:click", function () {
             NProgress.start();
@@ -49,14 +62,18 @@
         document.addEventListener("turbo:request-start", function () {
             NProgress.start();
         });
-        document.addEventListener("turbo:frame-render", function () {
+        document.addEventListener("turbo:before-render", function () {
             NProgress.done();
         });
         document.addEventListener("turbo:render", function () {
             NProgress.done();
-            // Re-initialize Alpine or other scripts if needed
         });
         document.addEventListener("turbo:load", function () {
+            NProgress.done();
+        });
+
+        // Global safeguard for history back/forward
+        window.addEventListener('popstate', function() {
             NProgress.done();
         });
     </script>
@@ -70,6 +87,11 @@
 
         body {
             font-family: 'Poppins', sans-serif;
+            /* Safe Area for Mobile Notch */
+            padding-top: env(safe-area-inset-top);
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
+            padding-bottom: env(safe-area-inset-bottom);
         }
 
         .font-outfit {
@@ -101,7 +123,7 @@
     @stack('styles')
 </head>
 
-<body class="h-full font-sans antialiased text-slate-900" x-data="{ sidebarOpen: false }">
+<body class="h-full font-sans antialiased text-slate-900 text-sm md:text-base" x-data="{ sidebarOpen: false }">
     <div class="min-h-full">
         <!-- Sidebar for Mobile -->
         <div x-show="sidebarOpen" class="relative z-50 lg:hidden" role="dialog" aria-modal="true" x-cloak>
@@ -116,9 +138,10 @@
                     x-transition:enter-start="-translate-x-full" x-transition:enter-end="translate-x-0"
                     x-transition:leave="transition ease-in-out duration-300 transform"
                     x-transition:leave-start="translate-x-0" x-transition:leave-end="-translate-x-full"
-                    class="relative mr-16 flex w-full max-w-xs flex-1 flex-col bg-slate-900 pt-5 pb-4">
+                    class="relative mr-16 flex w-full max-w-xs flex-1 flex-col bg-slate-900 pb-4"
+                    style="padding-top: calc(env(safe-area-inset-top) + 1.25rem);">
 
-                    <div class="absolute top-0 right-0 -mr-12 pt-2">
+                    <div class="absolute top-0 right-0 -mr-12 pt-2" style="top: env(safe-area-inset-top);">
                         <button type="button"
                             class="ml-1 flex h-10 w-10 items-center justify-center focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white border border-white"
                             @click="sidebarOpen = false">
@@ -135,7 +158,7 @@
                         <div class="flex flex-col">
                             <h1 class="text-white font-outfit font-black text-xl leading-none tracking-tighter">
                                 SIAP<span class="text-indigo-500">SK</span></h1>
-                            <p class="text-slate-400 text-[9px] tracking-[0.2em] font-bold uppercase mt-1">Desa Ciasmara
+                            <p class="text-slate-400 text-[11px] tracking-[0.2em] font-bold uppercase mt-1">Desa Ciasmara
                             </p>
                         </div>
                     </div>
@@ -151,7 +174,8 @@
 
         <!-- Sidebar for Desktop -->
         <div
-            class="hidden lg:fixed lg:inset-y-0 lg:flex lg:w-72 lg:flex-col lg:border-r lg:border-slate-800 lg:bg-slate-900 lg:pt-5 lg:pb-4">
+            class="hidden lg:fixed lg:inset-y-0 lg:flex lg:w-72 lg:flex-col lg:border-r lg:border-slate-800 lg:bg-slate-900 lg:pb-4"
+            style="padding-top: calc(env(safe-area-inset-top) + 1.25rem);">
             <div class="flex flex-shrink-0 items-center px-8 mb-8 border-b border-slate-800 pb-8">
                 <div class="bg-white rounded-xl p-2 mr-4 shadow-lg flex items-center justify-center"
                     style="width: 48px; height: 48px;">
@@ -160,7 +184,7 @@
                 <div class="flex flex-col">
                     <h1 class="text-white font-outfit font-black text-2xl leading-none tracking-tighter">SIAP<span
                             class="text-indigo-500">SK</span></h1>
-                    <p class="text-indigo-400 text-[10px] tracking-[0.25em] font-black uppercase mt-1.5">Desa Ciasmara
+                    <p class="text-indigo-400 text-xs tracking-[0.25em] font-black uppercase mt-1.5">Desa Ciasmara
                     </p>
                 </div>
             </div>
@@ -189,7 +213,7 @@
                         </div>
                         <div class="ml-3 truncate">
                             <p class="text-sm font-bold text-white truncate">{{ Auth::user()->name }}</p>
-                            <p class="text-[9px] font-black text-slate-500 uppercase tracking-widest mt-1">
+                            <p class="text-[11px] font-black text-slate-500 uppercase tracking-widest mt-1">
                                 {{ Auth::user()->role }}
                             </p>
                         </div>
@@ -212,8 +236,8 @@
                         <!-- Breadcrumbs or Search -->
                         <div class="hidden sm:block">
                             <div
-                                class="flex items-center space-x-2 text-[10px] font-black uppercase tracking-widest text-slate-400">
-                                <i class="fa-solid fa-home text-[10px]"></i>
+                                class="flex items-center space-x-2 text-xs font-black uppercase tracking-widest text-slate-400">
+                                <i class="fa-solid fa-home text-xs"></i>
                                 <i class="fa-solid fa-chevron-right text-[8px] opacity-40"></i>
                                 <span>Dashboard</span>
                             </div>
@@ -222,10 +246,10 @@
                     <div class="ml-4 flex items-center md:ml-6 space-x-6">
                         <!-- Date Display -->
                         <div class="hidden md:flex flex-col items-end border-r border-slate-100 pr-6">
-                            <span class="text-[9px] font-black text-slate-300 uppercase tracking-[0.2em]">HARI
+                            <span class="text-[10px] font-black text-slate-300 uppercase tracking-[0.2em]">HARI
                                 INI</span>
                             <span
-                                class="text-[11px] font-black text-slate-700 uppercase">{{ \Carbon\Carbon::now()->locale('id')->isoFormat('dddd, D MMMM YYYY') }}</span>
+                                class="text-xs font-black text-slate-700 uppercase">{{ \Carbon\Carbon::now()->locale('id')->isoFormat('dddd, D MMMM YYYY') }}</span>
                         </div>
 
                         <!-- Notifications -->
@@ -235,7 +259,7 @@
                                 <i class="fa-solid fa-bell text-lg pointer-events-none"></i>
                                 @if(Auth::user()->unreadNotifications->count() > 0)
                                     <div
-                                        class="absolute -top-1 -right-1 flex items-center justify-center min-w-[1.25rem] h-5 px-1.25 bg-rose-600 text-white text-[9px] font-black shadow-[2px_2px_0px_0px_rgba(0,0,0,0.1)] border-2 border-white pointer-events-none">
+                                        class="absolute -top-1 -right-1 flex items-center justify-center min-w-[1.25rem] h-5 px-1.25 bg-rose-600 text-white text-[11px] font-black shadow-[2px_2px_0px_0px_rgba(0,0,0,0.1)] border-2 border-white pointer-events-none">
                                         {{ Auth::user()->unreadNotifications->count() }}
                                     </div>
                                 @endif
@@ -248,17 +272,20 @@
                                 x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
                                 class="fixed inset-x-4 top-20 md:absolute md:inset-x-auto md:right-0 md:top-full z-50 mt-2 md:w-80 origin-top md:origin-top-right bg-white py-0 border border-slate-200 shadow-2xl focus:outline-none">
                                 <div
-                                    class="px-4 py-4 border-b-2 border-slate-900 flex justify-between items-center bg-slate-50">
-                                    <h3 class="text-xs font-black text-slate-900 uppercase tracking-widest">Notifikasi
+                                    class="px-4 py-4 border-b border-slate-200 flex justify-between items-center bg-slate-50">
+                                    <h3 class="text-xs font-bold text-slate-800 uppercase tracking-widest">Notifikasi
                                     </h3>
                                     <span
-                                        class="text-[9px] bg-rose-600 text-white px-2 py-0.5 font-black uppercase tracking-widest">{{ Auth::user()->unreadNotifications->count() }}
+                                        class="text-[11px] bg-rose-600 text-white px-2 py-0.5 font-black uppercase tracking-widest">{{ Auth::user()->unreadNotifications->count() }}
                                         BARU</span>
                                 </div>
                                 <div class="max-h-96 overflow-y-auto">
                                     @forelse(Auth::user()->notifications()->latest()->take(5)->get() as $notification)
-                                        <div
-                                            class="px-4 py-4 hover:bg-slate-50 transition-colors border-b border-slate-100 last:border-0 cursor-pointer">
+                                        @php
+                                            $notificationUrl = $notification->data['url'] ?? route('notifications.index');
+                                        @endphp
+                                        <a href="{{ $notificationUrl }}?notification_id={{ $notification->id }}"
+                                            class="block px-4 py-4 hover:bg-slate-50 transition-colors border-b border-slate-100 last:border-0 cursor-pointer {{ $notification->read_at ? 'opacity-75' : '' }}">
                                             <div class="flex items-start">
                                                 <div class="flex-shrink-0">
                                                     @php
@@ -267,6 +294,10 @@
                                                             $notifIcon = 'fa-file-invoice text-indigo-500';
                                                         if (str_contains($notification->type, 'Family'))
                                                             $notifIcon = 'fa-users text-emerald-500';
+                                                        if (str_contains($notification->type, 'Transfer'))
+                                                            $notifIcon = 'fa-exchange-alt text-orange-500';
+                                                        if (str_contains($notification->type, 'Account'))
+                                                            $notifIcon = 'fa-user-check text-green-500';
                                                     @endphp
                                                     <div
                                                         class="h-8 w-8 bg-slate-100 border border-slate-200 flex items-center justify-center">
@@ -278,16 +309,16 @@
                                                         {{ $notification->data['message'] ?? 'Notifikasi Baru' }}
                                                     </p>
                                                     <p
-                                                        class="text-[9px] font-black text-slate-400 uppercase tracking-widest mt-1">
+                                                        class="text-[11px] font-black text-slate-400 uppercase tracking-widest mt-1">
                                                         {{ $notification->created_at->diffForHumans() }}
                                                     </p>
                                                 </div>
                                                 @unless($notification->read_at)
-                                                    <div class="ml-2 h-2 w-2 bg-rose-600 flex-shrink-0 mt-2">
+                                                    <div class="ml-2 h-2 w-2 bg-rose-600 flex-shrink-0 mt-2 rounded-full animate-pulse">
                                                     </div>
                                                 @endunless
                                             </div>
-                                        </div>
+                                        </a>
                                     @empty
                                         <div class="px-4 py-12 text-center">
                                             <i class="fa-solid fa-bell-slash text-slate-200 text-3xl mb-4"></i>
@@ -297,7 +328,7 @@
                                     @endforelse
                                 </div>
                                 <a href="{{ route('notifications.index') }}"
-                                    class="block py-3 text-center text-[10px] font-black text-indigo-600 uppercase tracking-widest border-t border-slate-100 hover:bg-slate-50 transition-colors">LIHAT
+                                    class="block py-3 text-center text-xs font-black text-indigo-600 uppercase tracking-widest border-t border-slate-100 hover:bg-slate-50 transition-colors">LIHAT
                                     SEMUA</a>
                             </div>
                         </div>
@@ -319,11 +350,11 @@
                                     <p class="text-xs font-extrabold text-slate-800 leading-none">
                                         {{ Auth::user()->name }}
                                     </p>
-                                    <p class="text-[9px] font-black text-slate-400 uppercase tracking-[0.2em] mt-1.5">
+                                    <p class="text-[11px] font-black text-slate-400 uppercase tracking-[0.2em] mt-1.5">
                                         {{ Auth::user()->role }}
                                     </p>
                                 </div>
-                                <i class="fa-solid fa-chevron-down text-[8px] text-slate-300"></i>
+                                <i class="fa-solid fa-chevron-down text-[8px] text-slate-600"></i>
                             </button>
                             <div x-show="open" @click.away="open = false" x-cloak
                                 x-transition:enter="transition ease-out duration-200"
@@ -332,7 +363,7 @@
                                 x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
                                 class="absolute right-0 z-50 mt-2 w-56 origin-top-right bg-white py-0 border border-slate-200 shadow-2xl focus:outline-none">
                                 <div class="px-4 py-4 bg-slate-50 border-b border-slate-100">
-                                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">
+                                    <p class="text-xs font-black text-slate-400 uppercase tracking-widest mb-1">
                                         Akses Akun</p>
                                     <p class="text-xs font-bold text-slate-800 truncate">{{ Auth::user()->email }}</p>
                                 </div>

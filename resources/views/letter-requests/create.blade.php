@@ -34,11 +34,19 @@
             box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
             aspect-ratio: 1 / 1.4142;
             /* A4 Ratio */
-            padding: 40px;
+            padding: 20px;
+            /* Mobile Padding */
             position: relative;
             font-family: 'Times New Roman', Times, serif;
             color: black;
             overflow: hidden;
+        }
+
+        @media (min-width: 1024px) {
+            .letter-paper {
+                padding: 40px;
+                /* Desktop Padding */
+            }
         }
 
         .letter-kop {
@@ -71,36 +79,36 @@
 @section('content')
     <div class="max-w-6xl mx-auto pb-20 px-4 md:px-0">
         <!-- Minimalist Header -->
-        <div class="py-10 border-b border-slate-200 mb-10 text-center">
-            <h1 class="text-3xl font-bold text-slate-900 tracking-tight">Ajukan Surat Baru</h1>
-            <p class="text-slate-500 mt-1">Lengkapi formulir berikut untuk memproses dokumen administrasi Anda.</p>
+        <div class="py-6 md:py-10 border-b border-slate-200 mb-8 md:mb-10 text-center">
+            <h1 class="text-xl md:text-3xl font-bold text-slate-900 tracking-tight">Ajukan Surat Baru</h1>
+            <p class="text-xs md:text-base text-slate-500 mt-1">Lengkapi formulir berikut untuk memproses dokumen administrasi Anda.</p>
         </div>
 
         <!-- Clean Stepper -->
-        <div class="flex items-center justify-center mb-12">
-            <div class="flex items-center w-full max-w-xl">
+        <div class="flex items-center justify-center mb-10 md:mb-12">
+            <div class="flex items-center w-full max-w-xl px-2 md:px-0">
                 <div class="flex flex-col items-center flex-1">
                     <div id="node-circle-1"
-                        class="stepper-node h-10 w-10 rounded-full bg-blue-600 text-white flex items-center justify-center text-sm font-bold transition-colors">
+                        class="stepper-node h-8 w-8 md:h-10 md:w-10 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs md:text-sm font-bold transition-colors">
                         1</div>
                     <span
-                        class="stepper-label text-[11px] font-semibold text-slate-900 mt-2 uppercase tracking-wide">Pemohon</span>
+                        class="stepper-label text-[10px] md:text-[11px] font-semibold text-slate-900 mt-2 uppercase tracking-wide">Pemohon</span>
                 </div>
-                <div class="h-px bg-slate-200 flex-1 -mt-6"></div>
+                <div class="h-px bg-slate-200 flex-1 -mt-5 md:-mt-6"></div>
                 <div class="flex flex-col items-center flex-1">
                     <div id="node-circle-2"
-                        class="stepper-node h-10 w-10 rounded-full bg-white border-2 border-slate-200 text-slate-400 flex items-center justify-center text-sm font-bold transition-colors">
+                        class="stepper-node h-8 w-8 md:h-10 md:w-10 rounded-full bg-white border-2 border-slate-200 text-slate-400 flex items-center justify-center text-xs md:text-sm font-bold transition-colors">
                         2</div>
                     <span
-                        class="stepper-label text-[11px] font-semibold text-slate-400 mt-2 uppercase tracking-wide">Jenis</span>
+                        class="stepper-label text-[10px] md:text-[11px] font-semibold text-slate-400 mt-2 uppercase tracking-wide">Jenis</span>
                 </div>
-                <div class="h-px bg-slate-200 flex-1 -mt-6"></div>
+                <div class="h-px bg-slate-200 flex-1 -mt-5 md:-mt-6"></div>
                 <div class="flex flex-col items-center flex-1">
                     <div id="node-circle-3"
-                        class="stepper-node h-10 w-10 rounded-full bg-white border-2 border-slate-200 text-slate-400 flex items-center justify-center text-sm font-bold transition-colors">
+                        class="stepper-node h-8 w-8 md:h-10 md:w-10 rounded-full bg-white border-2 border-slate-200 text-slate-400 flex items-center justify-center text-xs md:text-sm font-bold transition-colors">
                         3</div>
                     <span
-                        class="stepper-label text-[11px] font-semibold text-slate-400 mt-2 uppercase tracking-wide">Detail</span>
+                        class="stepper-label text-[10px] md:text-[11px] font-semibold text-slate-400 mt-2 uppercase tracking-wide">Detail</span>
                 </div>
             </div>
         </div>
@@ -112,10 +120,10 @@
                 <input type="hidden" name="submission_token"
                     value="{{ session('letter_submission_token', Str::random(40)) }}">
 
-                <div class="p-8 md:p-12 flex-1">
+                <div class="p-5 md:p-12 flex-1">
                     {{-- Alerts --}}
                     @if (session('error'))
-                        <div class="mb-8 p-4 bg-rose-50 border border-rose-200 rounded-lg flex items-center">
+                        <div class="mb-6 md:mb-8 p-4 bg-rose-50 border border-rose-200 rounded-lg flex items-center">
                             <i class="fa-solid fa-triangle-exclamation text-rose-500 mr-3"></i>
                             <p class="text-sm font-medium text-rose-800">{{ session('error') }}</p>
                         </div>
@@ -124,22 +132,22 @@
                     <!-- Step 1: Subjek -->
                     <div class="form-step active" data-step="1">
                         <div class="max-w-4xl mx-auto">
-                            <h3 class="text-lg font-bold text-slate-900 mb-8 border-b border-slate-100 pb-4">1. Pilih
+                            <h3 class="text-base md:text-lg font-bold text-slate-900 mb-6 md:mb-8 border-b border-slate-100 pb-4">1. Pilih
                                 Pemohon Surat</h3>
 
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-6 md:mb-8">
                                 <!-- Option: Self -->
                                 <label class="cursor-pointer group relative">
                                     <input type="radio" name="subject_type" id="subject_self" value="self"
                                         class="peer sr-only" {{ old('subject_type', 'self') == 'self' ? 'checked' : '' }}>
                                     <div
-                                        class="h-full p-6 border-2 border-slate-100 bg-white rounded-xl flex flex-col items-center text-center transition-all group-hover:border-slate-200">
+                                        class="h-full p-5 md:p-6 border-2 border-slate-100 bg-white rounded-xl flex flex-col items-center text-center transition-all group-hover:border-slate-200">
                                         <div
-                                            class="h-12 w-12 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 text-xl mb-4 group-hover:bg-blue-50 group-hover:text-blue-600 transition-colors">
+                                            class="h-10 w-10 md:h-12 md:w-12 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 text-lg md:text-xl mb-3 md:mb-4 group-hover:bg-blue-50 group-hover:text-blue-600 transition-colors">
                                             <i class="fa-solid fa-user"></i>
                                         </div>
-                                        <p class="text-sm font-bold text-slate-900">Diri Sendiri</p>
-                                        <p class="text-xs text-slate-500 mt-1">{{ auth()->user()->name }}</p>
+                                        <p class="text-xs md:text-sm font-bold text-slate-900">Diri Sendiri</p>
+                                        <p class="text-[10px] md:text-xs text-slate-500 mt-1">{{ auth()->user()->name }}</p>
                                     </div>
                                 </label>
 
@@ -149,13 +157,13 @@
                                         <input type="radio" name="subject_type" id="subject_family" value="family_member"
                                             class="peer sr-only" {{ old('subject_type') == 'family_member' ? 'checked' : '' }}>
                                         <div
-                                            class="h-full p-6 border-2 border-slate-100 bg-white rounded-xl flex flex-col items-center text-center transition-all group-hover:border-slate-200">
+                                            class="h-full p-5 md:p-6 border-2 border-slate-100 bg-white rounded-xl flex flex-col items-center text-center transition-all group-hover:border-slate-200">
                                             <div
-                                                class="h-12 w-12 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 text-xl mb-4 group-hover:bg-blue-50 group-hover:text-blue-600 transition-colors">
+                                                class="h-10 w-10 md:h-12 md:w-12 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 text-lg md:text-xl mb-3 md:mb-4 group-hover:bg-blue-50 group-hover:text-blue-600 transition-colors">
                                                 <i class="fa-solid fa-users"></i>
                                             </div>
-                                            <p class="text-sm font-bold text-slate-900">Anggota Keluarga</p>
-                                            <p class="text-xs text-slate-500 mt-1">{{ $familyMembers->count() }} Orang
+                                            <p class="text-xs md:text-sm font-bold text-slate-900">Anggota Keluarga</p>
+                                            <p class="text-[10px] md:text-xs text-slate-500 mt-1">{{ $familyMembers->count() }} Orang
                                                 Terdaftar</p>
                                         </div>
                                     </label>
@@ -165,13 +173,13 @@
                             @if(isset($familyMembers) && $familyMembers instanceof \Illuminate\Database\Eloquent\Collection && $familyMembers->isNotEmpty())
                                 <div id="family_member_selection" class="animate-in fade-in slide-in-from-top-2 duration-200"
                                     style="display: {{ old('subject_type') == 'family_member' ? 'block' : 'none' }};">
-                                    <div class="max-w-md mx-auto p-6 bg-slate-50 rounded-xl border border-slate-100">
+                                    <div class="max-w-md mx-auto p-4 md:p-6 bg-slate-50 rounded-xl border border-slate-100">
                                         <label for="subject_id"
-                                            class="block text-xs font-bold text-slate-600 mb-3 uppercase tracking-wider">Pilih
+                                            class="block text-[10px] md:text-xs font-bold text-slate-600 mb-2 md:mb-3 uppercase tracking-wider">Pilih
                                             Anggota Keluarga</label>
                                         <div class="relative">
                                             <select id="subject_id" name="subject_id"
-                                                class="w-full px-4 py-3 bg-white border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all font-medium text-sm appearance-none cursor-pointer">
+                                                class="w-full px-3 py-2.5 md:px-4 md:py-3 bg-white border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all font-medium text-xs md:text-sm appearance-none cursor-pointer">
                                                 <option value="">-- Pilih Nama --</option>
                                                 @foreach($familyMembers as $member)
                                                     <option value="{{ $member->id }}" data-nik="{{ $member->nik }}"
@@ -251,17 +259,22 @@
                             </div>
 
                             <!-- Right: Live Preview -->
-                            <div class="lg:w-[420px] shrink-0">
-                                <div class="sticky top-24">
+                            <div class="w-full lg:w-[420px] shrink-0 mt-8 lg:mt-0">
+                                <div class="lg:sticky lg:top-24">
                                     <div class="mb-4 flex items-center justify-between">
                                         <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest">Live
                                             Preview
                                             Draft</h3>
-                                        <span
-                                            class="px-2 py-0.5 bg-indigo-50 text-indigo-600 text-[10px] font-bold rounded">Digital
-                                            Format</span>
+                                        <div class="flex gap-2">
+                                            <button type="button" onclick="document.getElementById('letterForm').submit()" class="lg:hidden px-3 py-1 bg-indigo-600 text-white text-[10px] font-bold rounded shadow-sm">
+                                                Ajukan Sekarang
+                                            </button>
+                                            <span
+                                                class="px-2 py-0.5 bg-indigo-50 text-indigo-600 text-[10px] font-bold rounded">Digital
+                                                Format</span>
+                                        </div>
                                     </div>
-                                    <div class="letter-paper border border-slate-200">
+                                    <div class="letter-paper border border-slate-200 mx-auto lg:mx-0 max-w-[400px] lg:max-w-none">
                                         <div class="letter-kop">
                                             <p class="font-bold text-[11px] mb-0.5 uppercase">Pemerintah Kabupaten Bogor
                                             </p>
@@ -276,65 +289,77 @@
                                             <div class="text-center mb-6">
                                                 <p class="font-bold uppercase underline text-[11px]"
                                                     id="preview_letter_name">SURAT KETERANGAN</p>
-                                                <p class="text-[10px]">Nomor: 470 / <span
-                                                        class="preview-placeholder">AUTO</span> / Desa / 2026</p>
+                                                <p class="text-[10px]">Nomor: 400.12.2.1/<span
+                                                        class="preview-placeholder">AUTO</span>/{{ \Carbon\Carbon::now()->format('m') }}/{{ \Carbon\Carbon::now()->format('Y') }}</p>
                                             </div>
 
-                                            <p class="mb-4">Yang bertanda tangan di bawah ini Kepala Desa Ciasmara,
-                                                menerangkan bahwa:</p>
+                                            <p class="mb-4 text-justify">Yang bertanda tangan dibawah ini Kepala Desa Ciasmara Kecamatan Pamijahan Kabupaten Bogor, menerangkan bahwa:</p>
 
-                                            <div class="ml-6 space-y-1 mb-6">
-                                                <div class="flex">
-                                                    <span class="w-32 inline-block">Nama Lengkap</span>
-                                                    <span class="mr-2">:</span>
-                                                    <span class="preview-value"
-                                                        id="preview_name">{{ auth()->user()->name }}</span>
-                                                </div>
-                                                <div class="flex">
-                                                    <span class="w-32 inline-block">NIK</span>
-                                                    <span class="mr-2">:</span>
-                                                    <span class="preview-value"
-                                                        id="preview_nik">{{ auth()->user()->nik }}</span>
-                                                </div>
-                                                <div class="flex">
-                                                    <span class="w-32 inline-block">Jenis Kelamin</span>
-                                                    <span class="mr-2">:</span>
-                                                    <span class="preview-value"
-                                                        id="preview_gender">{{ auth()->user()->biodata?->gender == 'L' ? 'Laki-laki' : 'Perempuan' }}</span>
-                                                </div>
-                                                <div class="flex">
-                                                    <span class="w-32 inline-block">Tempat/Tgl Lahir</span>
-                                                    <span class="mr-2">:</span>
-                                                    <span class="preview-value"
-                                                        id="preview_birth">{{ (auth()->user()->biodata?->birth_place ?? 'Bogor') . ', ' . (auth()->user()->biodata?->birth_date ? \Carbon\Carbon::parse(auth()->user()->biodata->birth_date)->format('d F Y') : '-') }}</span>
-                                                </div>
-                                                <div class="flex">
-                                                    <span class="w-32 inline-block">Alamat</span>
-                                                    <span class="mr-2">:</span>
-                                                    <span class="preview-value"
-                                                        id="preview_address">{{ auth()->user()->biodata?->address ?? 'Ds. Ciasmara, Pamijahan' }}</span>
-                                                </div>
-                                                <div class="flex">
-                                                    <span class="w-32 inline-block">RT / RW</span>
-                                                    <span class="mr-2">:</span>
-                                                    <span class="preview-value"
-                                                        id="preview_rtrw">{{ (auth()->user()->biodata?->rt_rel?->name ?? '-') . ' / ' . (auth()->user()->biodata?->rw_rel?->name ?? '-') }}</span>
-                                                </div>
+                                            <div class="ml-6 mb-6">
+                                                <table style="width: 100%; font-size: 10px;">
+                                                    <tr>
+                                                        <td style="width: 120px; padding: 2px 0; vertical-align: top;">Nama</td>
+                                                        <td style="width: 10px; padding: 2px 0; vertical-align: top;">:</td>
+                                                        <td style="padding: 2px 0; vertical-align: top;">
+                                                            <strong class="preview-value" id="preview_name">{{ auth()->user()->name }}</strong>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td style="padding: 2px 0; vertical-align: top;">NIK</td>
+                                                        <td style="padding: 2px 0; vertical-align: top;">:</td>
+                                                        <td style="padding: 2px 0; vertical-align: top;">
+                                                            <strong class="preview-value" id="preview_nik">{{ auth()->user()->nik }}</strong>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td style="padding: 2px 0; vertical-align: top;">Tempat / Tgl. Lahir</td>
+                                                        <td style="padding: 2px 0; vertical-align: top;">:</td>
+                                                        <td style="padding: 2px 0; vertical-align: top;">
+                                                            <strong class="preview-value" id="preview_birth">{{ (auth()->user()->biodata?->birth_place ?? 'Bogor') . ', ' . (auth()->user()->biodata?->birth_date ? auth()->user()->biodata->birth_date->format('d-m-Y') : '-') }}</strong>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td style="padding: 2px 0; vertical-align: top;">Jenis Kelamin</td>
+                                                        <td style="padding: 2px 0; vertical-align: top;">:</td>
+                                                        <td style="padding: 2px 0; vertical-align: top;">
+                                                            <strong class="preview-value" id="preview_gender">{{ auth()->user()->biodata?->gender == 'L' ? 'Laki-laki' : 'Perempuan' }}</strong>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td style="padding: 2px 0; vertical-align: top;">Agama</td>
+                                                        <td style="padding: 2px 0; vertical-align: top;">:</td>
+                                                        <td style="padding: 2px 0; vertical-align: top;">
+                                                            <strong class="preview-value" id="preview_religion">{{ auth()->user()->biodata?->agama ?? 'Islam' }}</strong>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td style="padding: 2px 0; vertical-align: top;">Pekerjaan</td>
+                                                        <td style="padding: 2px 0; vertical-align: top;">:</td>
+                                                        <td style="padding: 2px 0; vertical-align: top;">
+                                                            <strong class="preview-value" id="preview_job">Wiraswasta</strong>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td style="padding: 2px 0; vertical-align: top;">Alamat</td>
+                                                        <td style="padding: 2px 0; vertical-align: top;">:</td>
+                                                        <td style="padding: 2px 0; vertical-align: top;">
+                                                            <strong class="preview-value" id="preview_address">{{ auth()->user()->biodata?->address ?? 'Ds. Ciasmara, Pamijahan' }}</strong>
+                                                        </td>
+                                                    </tr>
+                                                </table>
                                             </div>
 
-                                            <div id="preview_dynamic_content" class="space-y-3 mb-6">
+                                            <div id="preview_dynamic_content" class="mb-6" style="margin-left: 24px;">
                                                 <!-- Dynamic fields preview will appear here -->
                                             </div>
 
-                                            <p class="mb-8">Demikian surat keterangan ini kami buat dengan sebenarnya
-                                                untuk
-                                                dipergunakan sebagaimana mestinya.</p>
+                                            <p class="mb-8 text-justify">Demikian surat keterangan ini dibuat dengan sebenarnya agar dapat dipergunakan sebagaimana mestinya.</p>
 
                                             <div class="flex justify-end pr-10">
                                                 <div class="text-center">
-                                                    <p class="mb-0.5">Ciasmara, {{ date('d F Y') }}</p>
-                                                    <p class="font-bold mb-16 uppercase">Kepala Desa Ciasmara</p>
-                                                    <p class="font-bold underline uppercase">Junaedi</p>
+                                                    <p class="mb-0.5">Ciasmara, {{ \Carbon\Carbon::now()->locale('id')->translatedFormat('d F Y') }}</p>
+                                                    <p class="mb-16">Kepala Desa,</p>
+                                                    <p class="font-bold"><u>JUNAEDI, S.AP</u></p>
                                                 </div>
                                             </div>
                                         </div>
@@ -506,6 +531,13 @@
                 container.innerHTML = '';
                 previewContainer.innerHTML = '';
                 const opt = select.options[select.selectedIndex];
+                
+                // Update letter name di preview
+                const letterPreviewName = document.getElementById('preview_letter_name');
+                if (letterPreviewName && opt.value) {
+                    letterPreviewName.innerText = opt.text.toUpperCase();
+                }
+                
                 if (!opt.value) return;
 
                 const fields = JSON.parse(opt.dataset.fields || '{}');
@@ -516,7 +548,15 @@
                     // Create Input
                     const div = document.createElement('div');
                     div.className = 'animate-in fade-in slide-in-from-left-4 duration-300';
-                    div.innerHTML = `<label class="block text-xs font-bold text-slate-600 mb-2 uppercase tracking-wider">${label}</label>`;
+                    
+                    let helpText = '';
+                    if (name === 'kampung') {
+                        helpText = `<p class="text-[11px] text-blue-600 mb-2 font-medium bg-blue-50 p-2.5 rounded-lg border border-blue-100 flex items-start gap-2"><i class="fa-solid fa-circle-info mt-0.5"></i> <span>Wajib masukan nama kampung saja tanpa awalan "Kp.". <br><span class="text-blue-400 font-normal">Contoh benar: <strong>Sawah</strong>, <strong>Pasar</strong></span></span></p>`;
+                    } else if (name === 'keperluan') {
+                        helpText = `<p class="text-[11px] text-slate-500 mb-2 italic"><i class="fa-regular fa-lightbulb mr-1"></i> Contoh: Pembuatan Rekening Bank, Melamar Pekerjaan, dll.</p>`;
+                    }
+
+                    div.innerHTML = `<label class="block text-xs font-bold text-slate-600 mb-2 uppercase tracking-wider">${label}</label>${helpText}`;
 
                     let input;
                     if (type === 'textarea') {
@@ -539,21 +579,39 @@
                     div.appendChild(input);
                     container.appendChild(div);
 
-                    // Create Preview Row
-                    const previewRow = document.createElement('div');
-                    previewRow.className = 'flex';
+                    // Create Preview Row - menggunakan format table seperti template asli
+                    const previewRow = document.createElement('table');
+                    previewRow.style.width = '100%';
+                    previewRow.style.fontSize = '10px';
+                    previewRow.style.marginBottom = '2px';
                     previewRow.innerHTML = `
-                                                            <span class="w-32 inline-block">${label}</span>
-                                                            <span class="mr-2">:</span>
-                                                            <span class="preview-value" id="preview_val_${name}">...</span>
-                                                        `;
+                        <tr>
+                            <td style="width: 120px; padding: 2px 0; vertical-align: top; text-transform: capitalize;">${label}</td>
+                            <td style="width: 10px; padding: 2px 0; vertical-align: top;">:</td>
+                            <td style="padding: 2px 0; vertical-align: top;">
+                                <strong class="preview-value" id="preview_val_${name}">...</strong>
+                            </td>
+                        </tr>
+                    `;
                     previewContainer.appendChild(previewRow);
 
-                    // Bind Event
-                    input.oninput = function () {
+                    // Bind Event - untuk semua type input (text, select, textarea, date, dll)
+                    input.addEventListener('input', function () {
                         const previewVal = document.getElementById(`preview_val_${name}`);
-                        previewVal.innerText = this.value || '...';
-                    };
+                        if (previewVal) {
+                            previewVal.innerText = this.value || '...';
+                        }
+                    });
+                    
+                    // Khusus untuk select, tambahkan event change juga
+                    if (type === 'select') {
+                        input.addEventListener('change', function () {
+                            const previewVal = document.getElementById(`preview_val_${name}`);
+                            if (previewVal) {
+                                previewVal.innerText = this.value || '...';
+                            }
+                        });
+                    }
                 });
             };
         }
@@ -562,12 +620,22 @@
             const sFamily = document.getElementById('subject_family');
             const fSelection = document.getElementById('family_member_selection');
             const radios = document.querySelectorAll('input[name="subject_type"]');
+            const familySelect = document.getElementById('subject_id');
 
+            // Update preview saat subject type berubah
             radios.forEach(r => {
                 r.addEventListener('change', () => {
                     if (fSelection) fSelection.style.display = sFamily.checked ? 'block' : 'none';
+                    updateInitialPreview(); // Live update preview
                 });
             });
+
+            // Update preview saat family member berubah
+            if (familySelect) {
+                familySelect.addEventListener('change', () => {
+                    updateInitialPreview(); // Live update preview
+                });
+            }
         }
 
         // Initialize Page

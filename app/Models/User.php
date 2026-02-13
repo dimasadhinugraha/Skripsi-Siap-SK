@@ -272,8 +272,8 @@ class User extends Authenticatable implements MustVerifyEmail
     public function getRtRwAttribute()
     {
         if ($this->biodata) {
-            $rt = $this->biodata->rt?->label;
-            $rw = $this->biodata->rw?->label;
+            $rt = $this->biodata->rt_code ?? '';
+            $rw = $this->biodata->rw_code ?? '';
 
             if ($rt && $rw) {
                 return "$rt / $rw";

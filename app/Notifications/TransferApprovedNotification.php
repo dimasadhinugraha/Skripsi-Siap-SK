@@ -84,11 +84,12 @@ class TransferApprovedNotification extends Notification implements ShouldQueue
     {
         return [
             'transfer_request_id' => $this->transferRequest->id,
-            'family_member_id' => $this->transferRequest->family_member_id,
+            'family_member_nik' => $this->transferRequest->family_member_nik,
             'family_member_name' => $this->transferRequest->familyMember->name,
             'to_address' => $this->transferRequest->to_address,
             'status' => 'approved',
             'message' => 'Pengajuan perpindahan anggota keluarga ' . $this->transferRequest->familyMember->name . ' telah disetujui.',
+            'url' => route('transfer-requests.show', $this->transferRequest->id),
         ];
     }
 }

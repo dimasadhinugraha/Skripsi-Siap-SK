@@ -25,12 +25,12 @@
                     </div>
                 </nav>
 
-                <h1 class="text-4xl lg:text-5xl font-outfit font-black text-white leading-[1.15] mb-8 tracking-tight">
+                <h1 class="text-2xl md:text-3xl lg:text-5xl font-outfit font-black text-white leading-[1.15] mb-6 md:mb-8 tracking-tight">
                     Website Resmi <br>
                     <span class="text-indigo-400">Desa Ciasmara.</span>
                 </h1>
 
-                <p class="text-lg text-slate-300 font-medium leading-relaxed mb-12 max-w-2xl">
+                <p class="text-sm md:text-lg text-slate-300 font-medium leading-relaxed mb-8 md:mb-12 max-w-2xl">
                     Pusat layanan informasi kependudukan dan administrasi desa berbasis digital. Mewujudkan tata kelola
                     pemerintahan yang transparan dan melayani.
                 </p>
@@ -54,19 +54,19 @@
         <div
             class="grid grid-cols-2 md:grid-cols-4 gap-px bg-slate-200 border border-slate-200 rounded-2xl overflow-hidden shadow-2xl">
             <div class="bg-white p-6 text-center">
-                <p class="text-2xl font-black text-indigo-600 font-outfit">8,542</p>
+                <p class="text-xl md:text-2xl font-black text-indigo-600 font-outfit">8,542</p>
                 <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">Penduduk</p>
             </div>
             <div class="bg-white p-6 text-center">
-                <p class="text-2xl font-black text-indigo-600 font-outfit">2,156</p>
+                <p class="text-xl md:text-2xl font-black text-indigo-600 font-outfit">2,156</p>
                 <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">Kepala Keluarga</p>
             </div>
             <div class="bg-white p-6 text-center">
-                <p class="text-2xl font-black text-indigo-600 font-outfit">12.5</p>
+                <p class="text-xl md:text-2xl font-black text-indigo-600 font-outfit">12.5</p>
                 <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">Luas (Km²)</p>
             </div>
             <div class="bg-white p-6 text-center">
-                <p class="text-2xl font-black text-indigo-600 font-outfit">10+</p>
+                <p class="text-xl md:text-2xl font-black text-indigo-600 font-outfit">10+</p>
                 <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">Jenis Surat</p>
             </div>
         </div>
@@ -77,9 +77,9 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row justify-between items-end gap-6 mb-16 border-b border-slate-100 pb-10">
                 <div class="max-w-xl">
-                    <h2 class="text-3xl font-outfit font-black text-slate-900 tracking-tight mb-2">Layanan Administrasi
+                    <h2 class="text-xl md:text-3xl font-outfit font-black text-slate-900 tracking-tight mb-2">Layanan Administrasi
                         Publik</h2>
-                    <p class="text-slate-500 font-medium">Urus dokumen kependudukan secara mandiri dengan cepat tanpa perlu
+                    <p class="text-sm md:text-base text-slate-500 font-medium">Urus dokumen kependudukan secara mandiri dengan cepat tanpa perlu
                         datang ke kantor desa.</p>
                 </div>
             </div>
@@ -100,8 +100,8 @@
                             class="h-14 w-14 bg-white border border-slate-100 rounded-2xl flex items-center justify-center text-indigo-600 shadow-sm mb-6 group-hover:bg-indigo-600 group-hover:text-white transition-all">
                             <i class="fa-solid {{ $svc['icon'] }} text-xl"></i>
                         </div>
-                        <h3 class="text-lg font-bold text-slate-900 mb-3">{{ $svc['title'] }}</h3>
-                        <p class="text-sm text-slate-500 leading-relaxed mb-6">{{ $svc['desc'] }}</p>
+                        <h3 class="text-base md:text-lg font-bold text-slate-900 mb-3">{{ $svc['title'] }}</h3>
+                        <p class="text-xs md:text-sm text-slate-500 leading-relaxed mb-6">{{ $svc['desc'] }}</p>
                         <a href="{{ route('login') }}"
                             class="text-[10px] font-black uppercase tracking-widest text-indigo-600 flex items-center gap-2 group-hover:gap-4 transition-all">
                             Mulai Layanan <i class="fa-solid fa-arrow-right"></i>
@@ -116,8 +116,8 @@
     <section class="py-24 bg-slate-50 border-y border-slate-200/60">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16 px-4">
-                <h2 class="text-3xl font-outfit font-black text-slate-900 tracking-tight">Berita & Informasi Desa</h2>
-                <p class="text-slate-500 font-medium mt-2">Dapatkan kabar terkini seputar kegiatan dan perkembangan
+                <h2 class="text-xl md:text-3xl font-outfit font-black text-slate-900 tracking-tight">Berita & Informasi Desa</h2>
+                <p class="text-sm md:text-base text-slate-500 font-medium mt-2">Dapatkan kabar terkini seputar kegiatan dan perkembangan
                     pembangunan di Desa Ciasmara.</p>
             </div>
 
@@ -138,7 +138,7 @@
                                     class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{{ ($item->published_at ?? $item->created_at)->format('d M Y') }}</span>
                             </div>
                             <h3
-                                class="text-lg font-bold text-slate-900 mb-4 leading-tight hover:text-indigo-600 transition-colors">
+                                class="text-base md:text-lg font-bold text-slate-900 mb-4 leading-tight hover:text-indigo-600 transition-colors">
                                 <a href="{{ route('news.show', $item) }}">{{ $item->title }}</a>
                             </h3>
                             <p class="text-xs text-slate-500 leading-relaxed line-clamp-2 mb-6 text-justify">

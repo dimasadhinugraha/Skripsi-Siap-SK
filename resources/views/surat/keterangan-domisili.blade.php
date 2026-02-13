@@ -151,17 +151,18 @@
         // Get user biodata
         $biodata = $letterRequest->user->biodata;
         
-        // Parse RT/RW from biodata
-        $rtRw = $biodata->rt_rw ?? '';
+        // Get RT/RW from biodata code fields
+        $rtCode = $biodata->rt_code ?? '';
+        $rwCode = $biodata->rw_code ?? '';
+        
+        // Extract numbers from codes (e.g., "RT-01" -> "01")
         $rtNumber = '';
         $rwNumber = '';
-        
-        if (preg_match('/(\d+)\/(\d+)/', $rtRw, $matches)) {
+        if (preg_match('/(\d+)/', $rtCode, $matches)) {
             $rtNumber = str_pad($matches[1], 3, '0', STR_PAD_LEFT);
-            $rwNumber = str_pad($matches[2], 3, '0', STR_PAD_LEFT);
-        } elseif (preg_match('/RT\s*(\d+)\s*\/\s*RW\s*(\d+)/i', $rtRw, $matches)) {
-            $rtNumber = str_pad($matches[1], 3, '0', STR_PAD_LEFT);
-            $rwNumber = str_pad($matches[2], 3, '0', STR_PAD_LEFT);
+        }
+        if (preg_match('/(\d+)/', $rwCode, $matches)) {
+            $rwNumber = str_pad($matches[1], 3, '0', STR_PAD_LEFT);
         }
         
         // Format tanggal lahir

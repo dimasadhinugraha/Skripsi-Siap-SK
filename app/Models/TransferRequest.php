@@ -14,7 +14,7 @@ class TransferRequest extends Model
     const STATUS_REJECTED = 'rejected';
 
     protected $fillable = [
-        'family_member_id',
+        'family_member_nik',
         'requested_by_email',
         'to_address',
         'to_kk_number',
@@ -81,7 +81,7 @@ class TransferRequest extends Model
     // Relationships
     public function familyMember()
     {
-        return $this->belongsTo(FamilyMember::class, 'family_member_id');
+        return $this->belongsTo(FamilyMember::class, 'family_member_nik', 'nik');
     }
 
     public function requester()

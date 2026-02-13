@@ -22,11 +22,16 @@ class UserManagementController extends Controller
     public function index(Request $request)
     {
         $query = User::with('biodata:nik,user_email,rt_code,rw_code,address');
+        
+        // Only show users with role 'user' (Warga)
+        $query->where('role', 'user');
 
-        // Filter by role
+        /* 
+        // Filter by role - DISABLED: Only showing 'user' role as per requirement
         if ($request->has('role') && $request->role !== '') {
             $query->where('role', $request->role);
         }
+        */
 
         // Search by name, email, or NIK
         if ($request->has('search') && $request->search !== '') {
@@ -113,8 +118,8 @@ class UserManagementController extends Controller
             'kk_number' => ['nullable', 'string', 'size:16'],
             'rt' => ['nullable', 'integer', 'min:1'],
             'rw' => ['nullable', 'integer', 'min:1'],
-            'ktp_photo' => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:2048'],
-            'kk_photo' => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:2048'],
+            'ktp_photo' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
+            'kk_photo' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
         ]);
 
         if ($request->filled('rt') && $request->filled('rw')) {
@@ -154,16 +159,26 @@ class UserManagementController extends Controller
                 'has_onboarded' => true,
             ]);
 
-            // Handle file uploads
+            // Handle file uploads and convert to WebP
             $ktpPath = null;
             $kkPath = null;
 
             if ($request->hasFile('ktp_photo')) {
-                $ktpPath = $request->file('ktp_photo')->store('documents', 'public');
+                $ktpPath = convert_to_webp(
+                    $request->file('ktp_photo'),
+                    'documents',
+                    'local',
+                    90
+                );
             }
 
             if ($request->hasFile('kk_photo')) {
-                $kkPath = $request->file('kk_photo')->store('documents', 'public');
+                $kkPath = convert_to_webp(
+                    $request->file('kk_photo'),
+                    'documents',
+                    'local',
+                    90
+                );
             }
 
             // Create biodata
@@ -236,22 +251,23 @@ class UserManagementController extends Controller
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'username' => ['required', 'string', 'max:255', Rule::unique('users')->ignore($user->username, 'username')],
-            'nik' => ['required', 'string', 'size:16', Rule::unique('biodatas')->ignore($user->biodata->nik ?? null, 'nik')],
+            'nik' => ['required', 'string', 'size:16', Rule::unique('biodatas')->ignore($user->biodata?->nik, 'nik')],
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users')->ignore($user->email, 'email')],
             'password' => ['nullable', 'string', 'min:8', 'confirmed'],
             'role' => ['required', Rule::in(['admin', 'rt', 'rw', 'kades', 'user'])],
             'gender' => ['required', Rule::in(['L', 'P'])],
             'agama' => ['required', 'string', Rule::in(['Islam', 'Kristen', 'Katolik', 'Hindu', 'Buddha', 'Konghucu'])],
+            'birth_place' => ['nullable', 'string', 'max:255'],
             'birth_date' => ['required', 'date'],
             'address' => ['required', 'string'],
             'phone' => ['required', 'string', 'max:15'],
             'kk_number' => ['nullable', 'string', 'size:16'],
             'rt' => ['nullable', 'integer', 'min:1'],
             'rw' => ['nullable', 'integer', 'min:1'],
-            'email_verified' => ['boolean'],
-            'is_approved' => ['boolean'],
-            'ktp_photo' => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:2048'],
-            'kk_photo' => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:2048'],
+            'email_verified' => ['nullable'],
+            'is_approved' => ['nullable'],
+            'ktp_photo' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
+            'kk_photo' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
         ]);
 
         if ($request->filled('rt') && $request->filled('rw')) {
@@ -287,22 +303,32 @@ class UserManagementController extends Controller
             $user->update($userData);
 
             // Handle file uploads & Biodata
-            $rtCode = $request->filled('rt') ? 'RT-' . str_pad($request->rt, 3, '0', STR_PAD_LEFT) : null;
-            $rwCode = $request->filled('rw') ? 'RW-' . str_pad($request->rw, 3, '0', STR_PAD_LEFT) : null;
+            $rtCode = $request->filled('rt') ? 'RT-' . str_pad($request->rt, 2, '0', STR_PAD_LEFT) : null;
+            $rwCode = $request->filled('rw') ? 'RW-' . str_pad($request->rw, 2, '0', STR_PAD_LEFT) : null;
 
-            $ktpPath = $user->biodata->ktp_photo ?? null;
-            $kkPath = $user->biodata->kk_photo ?? null;
+            $ktpPath = $user->biodata?->ktp_photo ?? null;
+            $kkPath = $user->biodata?->kk_photo ?? null;
 
             if ($request->hasFile('ktp_photo')) {
                 if ($ktpPath)
-                    Storage::disk('public')->delete($ktpPath);
-                $ktpPath = $request->file('ktp_photo')->store('documents', 'public');
+                    Storage::disk('local')->delete($ktpPath);
+                $ktpPath = convert_to_webp(
+                    $request->file('ktp_photo'),
+                    'documents',
+                    'local',
+                    90
+                );
             }
 
             if ($request->hasFile('kk_photo')) {
                 if ($kkPath)
-                    Storage::disk('public')->delete($kkPath);
-                $kkPath = $request->file('kk_photo')->store('documents', 'public');
+                    Storage::disk('local')->delete($kkPath);
+                $kkPath = convert_to_webp(
+                    $request->file('kk_photo'),
+                    'documents',
+                    'local',
+                    90
+                );
             }
 
             // Update or create biodata
@@ -314,6 +340,7 @@ class UserManagementController extends Controller
                     'name' => $request->name,
                     'gender' => $request->gender,
                     'agama' => $request->agama,
+                    'birth_place' => $request->birth_place,
                     'birth_date' => $request->birth_date,
                     'address' => $request->address,
                     'phone' => $request->phone,

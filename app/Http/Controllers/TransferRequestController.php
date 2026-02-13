@@ -39,7 +39,7 @@ class TransferRequestController extends Controller
         ]);
 
         $data = [
-            'family_member_id' => $familyMember->id,
+            'family_member_nik' => $familyMember->nik,
             'requested_by_email' => Auth::user()->email,
             'to_address' => $validated['to_address'],
             'to_kk_number' => $validated['to_kk_number'] ?? null,

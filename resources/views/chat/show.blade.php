@@ -35,8 +35,8 @@
 
     <div class="max-w-4xl mx-auto">
         <!-- Back Link -->
-        <div class="mb-6">
-            <a href="{{ route('chat.index') }}" class="text-xs font-bold text-slate-400 uppercase tracking-widest hover:text-indigo-600 transition-all flex items-center">
+        <div class="mb-4 md:mb-6 mt-4 md:mt-0">
+            <a href="{{ route('chat.index') }}" class="text-[10px] md:text-xs font-bold text-slate-400 uppercase tracking-widest hover:text-indigo-600 transition-all flex items-center">
                 <i class="fa-solid fa-arrow-left mr-2"></i> Kembali ke Daftar Obrolan
             </a>
         </div>
@@ -44,16 +44,16 @@
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col h-[calc(100vh-220px)] min-h-[500px]">
             
             <!-- Chat Header -->
-            <div class="px-8 py-6 border-b border-slate-100 flex items-center justify-between bg-white">
-                <div class="flex items-center gap-4">
-                    <div class="h-12 w-12 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-sm uppercase">
+            <div class="px-4 py-4 md:px-8 md:py-6 border-b border-slate-100 flex items-center justify-between bg-white">
+                <div class="flex items-center gap-3 md:gap-4">
+                    <div class="h-10 w-10 md:h-12 md:w-12 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-xs md:text-sm uppercase">
                         {{ strtoupper(substr($chat->getTitleForUser(auth()->id()), 0, 2)) }}
                     </div>
                     <div>
-                        <h4 class="text-base font-bold text-slate-900 leading-none">
+                        <h4 class="text-sm md:text-base font-bold text-slate-900 leading-none">
                             {{ $chat->getTitleForUser(auth()->id()) }}
                         </h4>
-                        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-2">
+                        <p class="text-[9px] md:text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-1 md:mt-2">
                              @if($chat->type === 'private') 
                                 Percakapan Pribadi 
                              @elseif($chat->type === 'group') 
@@ -65,14 +65,14 @@
                     </div>
                 </div>
                 <div class="flex gap-2">
-                    <button id="info-btn" class="h-10 w-10 rounded-xl text-slate-400 flex items-center justify-center hover:bg-slate-50 transition-all border border-slate-100">
-                        <i class="fa-solid fa-circle-info"></i>
+                    <button id="info-btn" class="h-8 w-8 md:h-10 md:w-10 rounded-xl text-slate-400 flex items-center justify-center hover:bg-slate-50 transition-all border border-slate-100">
+                        <i class="fa-solid fa-circle-info text-sm md:text-base"></i>
                     </button>
                 </div>
             </div>
 
             <!-- Messages Stream -->
-            <div id="messages-container" class="flex-1 overflow-y-auto p-8 space-y-6 bg-slate-50/30 custom-scrollbar">
+            <div id="messages-container" class="flex-1 overflow-y-auto p-4 md:p-8 space-y-4 md:space-y-6 bg-slate-50/30 custom-scrollbar">
                 @forelse($messages as $message)
                     @php
                         $isMe = ($message->user_email === auth()->user()->email);
@@ -82,7 +82,7 @@
                             @if(!$isMe && $chat->type !== 'private')
                                 <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1 px-1">{{ $message->user->name }}</p>
                             @endif
-                            <div class="px-5 py-3 rounded-2xl {{ $isMe ? 'rounded-tr-none bg-indigo-600 text-white shadow-md shadow-indigo-100' : 'rounded-tl-none bg-white border border-slate-200 text-slate-700 shadow-sm' }} text-sm font-medium">
+                            <div class="px-4 py-2.5 md:px-5 md:py-3 rounded-2xl {{ $isMe ? 'rounded-tr-none bg-indigo-600 text-white shadow-md shadow-indigo-100' : 'rounded-tl-none bg-white border border-slate-200 text-slate-700 shadow-sm' }} text-xs md:text-sm font-medium">
                                 @if($message->type === 'image')
                                     <img src="{{ $message->getFileUrl() }}" class="rounded-lg mb-2 max-w-full h-auto">
                                 @elseif($message->type === 'file')
@@ -111,17 +111,17 @@
             </div>
 
             <!-- Message Input (Static in show view) -->
-            <div class="p-6 bg-white border-t border-slate-100">
-                <form id="message-form" class="flex items-center gap-4">
+            <div class="p-4 md:p-6 bg-white border-t border-slate-100">
+                <form id="message-form" class="flex items-center gap-2 md:gap-4">
                     @csrf
                     <input type="hidden" name="chat_id" value="{{ $chat->uuid }}">
                     <div class="flex-1">
                         <input type="text" name="message" id="message-input" placeholder="Tulis pesan..."
-                            class="w-full px-6 py-3.5 rounded-xl bg-slate-50 border-slate-200 focus:border-indigo-600 focus:ring-0 focus:bg-white transition-all text-sm font-medium">
+                            class="w-full px-4 py-3 md:px-6 md:py-3.5 rounded-xl bg-slate-50 border-slate-200 focus:border-indigo-600 focus:ring-0 focus:bg-white transition-all text-xs md:text-sm font-medium">
                     </div>
-                    <button type="submit" class="h-12 px-6 rounded-xl bg-indigo-600 text-white flex items-center justify-center gap-2 hover:bg-indigo-700 transition-all font-bold text-sm shadow-md shadow-indigo-100">
+                    <button type="submit" class="h-10 md:h-12 px-4 md:px-6 rounded-xl bg-indigo-600 text-white flex items-center justify-center gap-2 hover:bg-indigo-700 transition-all font-bold text-xs md:text-sm shadow-md shadow-indigo-100">
                         <span>Kirim</span>
-                        <i class="fa-solid fa-paper-plane text-xs"></i>
+                        <i class="fa-solid fa-paper-plane text-[10px] md:text-xs"></i>
                     </button>
                 </form>
             </div>

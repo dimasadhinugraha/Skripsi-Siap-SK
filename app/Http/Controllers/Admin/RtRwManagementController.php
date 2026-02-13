@@ -51,6 +51,7 @@ class RtRwManagementController extends Controller
             'role' => 'required|in:rt,rw',
             'number' => 'required|integer|min:1|max:999',
             'name' => 'required|string|max:255',
+            'email' => 'required|string|email|max:255|unique:users,email',
             'phone' => ['nullable', 'string', 'regex:/^(08|62)[0-9]{8,13}$/'],
             'password' => 'required|string|min:8',
         ]);
@@ -65,11 +66,11 @@ class RtRwManagementController extends Controller
 
         // Create user account
         $paddedNumber = str_pad($number, 3, '0', STR_PAD_LEFT);
-        $email = "{$type}{$paddedNumber}@siappsk.local";
+        // $email = "{$type}{$paddedNumber}@siappsk.local"; // Removed auto-generated email
         $nik = '32' . str_pad($type === 'rt' ? '02' : '01', 2, '0') . str_pad($number, 12, '0', STR_PAD_LEFT);
 
         $user = User::create([
-            'email' => $email,
+            'email' => $request->email,
             'password' => \Hash::make($request->password),
             'role' => $type,
             'email_verified_at' => now(),

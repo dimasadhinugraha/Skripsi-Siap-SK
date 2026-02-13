@@ -48,35 +48,46 @@ class SidebarComposer
                 $rtOfficial = $user->official;
 
                 if ($rtOfficial && $rtOfficial->type === 'rt') {
+                    // RT dengan data official lengkap
                     $counts['approvals'] = LetterRequest::where('status', 'pending_rt')
                         ->whereHas('user.biodata', function ($q) use ($rtOfficial) {
                             $q->where('rt_code', $rtOfficial->code);
                         })->count();
                 } else {
-                    // Fallback support if relationship not set or using biodata-based RT
+                    // Fallback: cek biodata user RT
                     $rtVal = $user->biodata->rt_code ?? null;
                     if ($rtVal) {
                         $counts['approvals'] = LetterRequest::where('status', 'pending_rt')
                             ->whereHas('user.biodata', function ($q) use ($rtVal) {
                                 $q->where('rt_code', $rtVal);
                             })->count();
+                    } else {
+                        // Fallback terakhir: tampilkan semua surat pending_rt
+                        // (user RT tanpa data official/biodata lengkap)
+                        $counts['approvals'] = LetterRequest::where('status', 'pending_rt')->count();
                     }
                 }
             } elseif ($user->isRW()) {
                 $rwOfficial = $user->official;
 
                 if ($rwOfficial && $rwOfficial->type === 'rw') {
+                    // RW dengan data official lengkap
                     $counts['approvals'] = LetterRequest::where('status', 'pending_rw')
                         ->whereHas('user.biodata', function ($q) use ($rwOfficial) {
                             $q->where('rw_code', $rwOfficial->code);
                         })->count();
                 } else {
+                    // Fallback: cek biodata user RW
                     $rwVal = $user->biodata->rw_code ?? null;
                     if ($rwVal) {
                         $counts['approvals'] = LetterRequest::where('status', 'pending_rw')
                             ->whereHas('user.biodata', function ($q) use ($rwVal) {
                                 $q->where('rw_code', $rwVal);
                             })->count();
+                    } else {
+                        // Fallback terakhir: tampilkan semua surat pending_rw
+                        // (user RW tanpa data official/biodata lengkap)
+                        $counts['approvals'] = LetterRequest::where('status', 'pending_rw')->count();
                     }
                 }
             } elseif ($user->role === 'kades') {

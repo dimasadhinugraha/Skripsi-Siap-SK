@@ -17,9 +17,10 @@ return Application::configure(basePath: dirname(__DIR__))
             'approved' => \App\Http\Middleware\EnsureUserApproved::class,
         ]);
         
-        // Add UpdateLastSeen to web middleware group
+        // Add middleware to web group
         $middleware->web(append: [
             \App\Http\Middleware\UpdateLastSeen::class,
+            \App\Http\Middleware\MarkNotificationAsRead::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

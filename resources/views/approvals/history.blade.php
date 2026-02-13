@@ -7,10 +7,10 @@
     <!-- Clean Professional Header -->
     <div class="mb-10 flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-slate-200 pb-8">
         <div>
-            <h1 class="text-3xl font-bold text-slate-800 tracking-tight">
+            <h1 class="text-2xl md:text-3xl font-bold text-slate-800 tracking-tight">
                 Riwayat Persetujuan
             </h1>
-            <p class="text-slate-500 mt-2 text-sm leading-relaxed">
+            <p class="text-slate-500 mt-1 text-xs md:text-sm leading-relaxed">
                 Arsip digital dokumen kependudukan yang telah diproses oleh {{ auth()->user()->isRT() ? 'RT ' . auth()->user()->rt : 'RW ' . auth()->user()->rw }}.
             </p>
         </div>
@@ -20,8 +20,8 @@
                 <i class="fa-solid fa-clock-rotate-left"></i>
             </div>
             <div class="text-right">
-                <span class="block text-xs font-semibold text-slate-500 uppercase">Total Arsip</span>
-                <span class="text-lg font-bold text-slate-800 leading-none">{{ $requests->count() }}</span>
+                <span class="block text-[10px] font-semibold text-slate-500 uppercase">Total Arsip</span>
+                <span class="text-base md:text-lg font-bold text-slate-800 leading-none">{{ $requests->count() }}</span>
             </div>
         </div>
     </div>
@@ -43,8 +43,8 @@
                 <i class="fa-solid fa-check"></i>
             </div>
             <div>
-                <p class="text-xs font-bold text-emerald-600 uppercase tracking-wide">Disetujui</p>
-                <p class="text-2xl font-bold text-slate-800 mt-1">{{ $approved }}</p>
+                <p class="text-[10px] md:text-xs font-bold text-emerald-600 uppercase tracking-wide">Disetujui</p>
+                <p class="text-xl md:text-2xl font-bold text-slate-800 mt-1">{{ $approved }}</p>
             </div>
         </div>
 
@@ -53,8 +53,8 @@
                 <i class="fa-solid fa-xmark"></i>
             </div>
             <div>
-                <p class="text-xs font-bold text-rose-600 uppercase tracking-wide">Ditolak</p>
-                <p class="text-2xl font-bold text-slate-800 mt-1">{{ $rejected }}</p>
+                <p class="text-[10px] md:text-xs font-bold text-rose-600 uppercase tracking-wide">Ditolak</p>
+                <p class="text-xl md:text-2xl font-bold text-slate-800 mt-1">{{ $rejected }}</p>
             </div>
         </div>
 
@@ -63,8 +63,8 @@
                 <i class="fa-solid fa-file-invoice"></i>
             </div>
             <div>
-                <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">Total Diproses</p>
-                <p class="text-2xl font-bold text-slate-800 mt-1">{{ $requests->count() }}</p>
+                <p class="text-[10px] md:text-xs font-bold text-slate-500 uppercase tracking-wide">Total Diproses</p>
+                <p class="text-xl md:text-2xl font-bold text-slate-800 mt-1">{{ $requests->count() }}</p>
             </div>
         </div>
     </div>

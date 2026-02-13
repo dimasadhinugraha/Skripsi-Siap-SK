@@ -9,6 +9,27 @@ class Biodata extends Model
 {
     use HasFactory;
 
+    /**
+     * The primary key for the model.
+     *
+     * @var string
+     */
+    protected $primaryKey = 'nik';
+
+    /**
+     * Indicates if the IDs are auto-incrementing.
+     *
+     * @var bool
+     */
+    public $incrementing = false;
+
+    /**
+     * The "type" of the auto-incrementing ID.
+     *
+     * @var string
+     */
+    protected $keyType = 'string';
+
     protected $fillable = [
         'user_email',
         'nik',
@@ -16,6 +37,7 @@ class Biodata extends Model
         'kk_number',
         'gender',
         'agama',
+        'birth_place',
         'birth_date',
         'address',
         'phone',
@@ -40,30 +62,9 @@ class Biodata extends Model
     /**
      * Encrypted attributes for security.
      */
-    protected $encrypted = ['nik', 'kk_number', 'address', 'phone'];
+    protected $encrypted = ['kk_number', 'address', 'phone'];
 
-    /**
-     * Set NIK with encryption.
-     */
-    public function setNikAttribute($value)
-    {
-        $this->attributes['nik'] = $value ? encrypt($value) : null;
-    }
 
-    /**
-     * Get NIK with decryption.
-     */
-    public function getNikAttribute($value)
-    {
-        if (!$value) return null;
-        
-        try {
-            return decrypt($value);
-        } catch (\Exception $e) {
-            // If decryption fails, return original value (for backward compatibility)
-            return $value;
-        }
-    }
 
     /**
      * Set KK Number with encryption.

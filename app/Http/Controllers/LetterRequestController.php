@@ -30,7 +30,9 @@ class LetterRequestController extends Controller
             ->latest()
             ->paginate(self::ITEMS_PER_PAGE);
 
-        return view('letter-requests.index', compact('requests'));
+        $isMobile = preg_match('/(android|iphone|ipad|mobile)/i', request()->header('User-Agent'));
+
+        return view('letter-requests.index', compact('requests', 'isMobile'));
     }
 
     /**
@@ -316,6 +318,30 @@ class LetterRequestController extends Controller
         // Pastikan surat sudah disetujui
         if (!$letterRequest->isApproved()) {
             abort(403, 'Surat belum disetujui dan tidak dapat didownload. Status: ' . $letterRequest->status);
+        }
+
+        // Generate PDF on-demand
+        $pdfService = new PdfService();
+        $pdfBinary = $pdfService->generateLetterPdfBinary($letterRequest);
+
+        $filename = 'Surat_' . $letterRequest->request_number . '.pdf';
+
+        return response()->streamDownload(
+            fn() => print ($pdfBinary),
+            $filename,
+            ['Content-Type' => 'application/pdf']
+        );
+    }
+
+    /**
+     * Download PDF surat via Signed URL (untuk Mobile App)
+     */
+    public function downloadSigned(LetterRequest $letterRequest)
+    {
+        // Karena ini menggunakan signed route, kita asumsikan request valid dari app kita.
+        // Namun tetap pastikan surat sudah disetujui.
+        if (!$letterRequest->isApproved()) {
+            abort(403, 'Surat belum disetujui.');
         }
 
         // Generate PDF on-demand
