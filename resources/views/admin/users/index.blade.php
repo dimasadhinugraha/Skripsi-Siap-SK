@@ -17,6 +17,84 @@
         </a>
     </div>
 
+    <!-- Success/Error Messages -->
+    @if(session('success'))
+        <div id="alert-success" class="mb-6 bg-emerald-50 border border-emerald-200 rounded-xl p-4" style="transition: opacity 0.5s ease-out, transform 0.5s ease-out;">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-circle-check text-emerald-500 text-lg"></i>
+                <div class="flex-1">
+                    <p class="font-bold text-emerald-900 text-sm md:text-base">{{ session('success') }}</p>
+                </div>
+                <button onclick="this.parentElement.parentElement.remove()" class="text-emerald-400 hover:text-emerald-600 transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+        <script>
+            setTimeout(function() {
+                var alert = document.getElementById('alert-success');
+                if (alert) {
+                    alert.style.opacity = '0';
+                    alert.style.transform = 'translateY(-10px)';
+                    setTimeout(function() { alert.remove(); }, 500);
+                }
+            }, 5000);
+        </script>
+    @endif
+
+    @if(session('error'))
+        <div id="alert-error" class="mb-6 bg-rose-50 border border-rose-200 rounded-xl p-4" style="transition: opacity 0.5s ease-out, transform 0.5s ease-out;">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-circle-exclamation text-rose-500 text-lg"></i>
+                <div class="flex-1">
+                    <p class="font-bold text-rose-900 text-sm md:text-base">{{ session('error') }}</p>
+                </div>
+                <button onclick="this.parentElement.parentElement.remove()" class="text-rose-400 hover:text-rose-600 transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+        <script>
+            setTimeout(function() {
+                var alert = document.getElementById('alert-error');
+                if (alert) {
+                    alert.style.opacity = '0';
+                    alert.style.transform = 'translateY(-10px)';
+                    setTimeout(function() { alert.remove(); }, 500);
+                }
+            }, 5000);
+        </script>
+    @endif
+
+    @if($errors->any())
+        <div id="alert-validation" class="mb-6 bg-rose-50 border border-rose-200 rounded-xl p-4" style="transition: opacity 0.5s ease-out, transform 0.5s ease-out;">
+            <div class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-exclamation text-rose-500 text-lg mt-0.5"></i>
+                <div class="flex-1">
+                    <h3 class="font-bold text-rose-900 mb-2 text-sm md:text-base">Terdapat kesalahan:</h3>
+                    <ul class="list-disc list-inside space-y-1 text-xs md:text-sm text-rose-700">
+                        @foreach($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+                <button onclick="this.parentElement.parentElement.remove()" class="text-rose-400 hover:text-rose-600 transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+        <script>
+            setTimeout(function() {
+                var alert = document.getElementById('alert-validation');
+                if (alert) {
+                    alert.style.opacity = '0';
+                    alert.style.transform = 'translateY(-10px)';
+                    setTimeout(function() { alert.remove(); }, 500);
+                }
+            }, 5000);
+        </script>
+    @endif
+
     <!-- Stats Cards Grid -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6 mb-6 md:mb-12">
         @php

@@ -109,9 +109,9 @@
                             </div>
 
                              <div class="space-y-2">
-                                <label for="kk_number" class="text-sm font-semibold text-slate-700">No. KK</label>
-                                <input type="text" name="kk_number" id="kk_number" value="{{ old('kk_number') }}" maxlength="16" placeholder="16 digit angka (Opsional)"
-                                    class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
+                                <label for="kk_number" class="text-sm font-semibold text-slate-700">No. KK <span class="text-rose-500">*</span></label>
+                                <input type="text" name="kk_number" id="kk_number" value="{{ old('kk_number') }}" maxlength="16" placeholder="16 digit angka"
+                                    class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all" required>
                                 @error('kk_number') <p class="text-xs text-rose-500 mt-1">{{ $message }}</p> @enderror
                             </div>
 

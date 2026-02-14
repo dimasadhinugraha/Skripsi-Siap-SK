@@ -61,6 +61,47 @@
             </div>
         @endif
 
+        <!-- Data Incomplete Warning -->
+        @php
+            $missingData = [];
+            $kkNumber = $user->biodata?->kk_number;
+            
+            // Check if KK number needs to be filled
+            if (!$kkNumber || $kkNumber === '0000000000000000' || strlen($kkNumber) < 16) {
+                $missingData[] = 'Nomor KK';
+            }
+            
+            if (!$user->biodata?->phone) {
+                $missingData[] = 'Nomor Telepon';
+            }
+            
+            if (!$user->biodata?->address) {
+                $missingData[] = 'Alamat Lengkap';
+            }
+            
+            if (!$user->biodata?->rt_code || !$user->biodata?->rw_code) {
+                $missingData[] = 'RT/RW';
+            }
+        @endphp
+
+        @if(count($missingData) > 0)
+            <div class="mb-6 bg-amber-50 border border-amber-200 rounded-xl p-4">
+                <div class="flex items-start gap-3">
+                    <i class="fa-solid fa-triangle-exclamation text-amber-500 text-lg mt-0.5"></i>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-amber-900 mb-2">Perhatian: Data Belum Lengkap</h3>
+                        <p class="text-sm text-amber-800 mb-2">Data berikut perlu dilengkapi:</p>
+                        <ul class="list-disc list-inside space-y-1 text-sm text-amber-700">
+                            @foreach($missingData as $data)
+                                <li>{{ $data }}</li>
+                            @endforeach
+                        </ul>
+                        <p class="text-xs text-amber-700 mt-3"><strong>Penting:</strong> Pastikan semua data wajib (bertanda <span class="text-rose-500">*</span>) sudah diisi dengan benar.</p>
+                    </div>
+                </div>
+            </div>
+        @endif
+
         <!-- Main Form -->
         <form action="{{ route('admin.users.update', $user) }}" method="POST" enctype="multipart/form-data" class="space-y-8">
             @csrf
@@ -151,6 +192,24 @@
                                 <input type="text" name="nik" id="nik" value="{{ old('nik', $user->nik) }}" maxlength="16" placeholder="16 digit angka"
                                     class="w-full px-4 py-2 md:py-2.5 bg-white border border-slate-300 rounded-lg text-xs md:text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all" required>
                                 @error('nik') <p class="text-xs text-rose-500 mt-1">{{ $message }}</p> @enderror
+                            </div>
+
+                            <div class="space-y-2">
+                                <label for="kk_number" class="text-xs md:text-sm font-semibold text-slate-700">No. KK <span class="text-rose-500">*</span></label>
+                                @php
+                                    $kkNumber = old('kk_number', $user->biodata?->kk_number);
+                                    // Check if KK number is encrypted
+                                    if ($kkNumber && strlen($kkNumber) > 16) {
+                                        try {
+                                            $kkNumber = decrypt($kkNumber);
+                                        } catch (\Exception $e) {
+                                            // If decryption fails, keep the original value
+                                        }
+                                    }
+                                @endphp
+                                <input type="text" name="kk_number" id="kk_number" value="{{ $kkNumber }}" maxlength="16" placeholder="16 digit angka"
+                                    class="w-full px-4 py-2 md:py-2.5 bg-white border border-slate-300 rounded-lg text-xs md:text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all" required>
+                                @error('kk_number') <p class="text-xs text-rose-500 mt-1">{{ $message }}</p> @enderror
                             </div>
 
                             <div class="space-y-2">
